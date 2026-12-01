@@ -1,0 +1,108 @@
+# JVW Loon op Zand – WordPress-thema
+
+Child theme van **Twenty Twenty-Five** dat de oude statische site (jeugdvakantiewerkloonopzand.nl) nabouwt in WordPress:
+paarse huisstijl (#8e44ad / #612e76), lettertypes Oswald + Open Sans **lokaal gehost** (geen Google Fonts, dus geen AVG-probleem), vaste paarse header en een homepage op één pagina met menu-links naar de secties.
+
+Geen page builder, geen extra plugins nodig.
+
+## Wat zit erin
+
+| Onderdeel | Wat het doet |
+|---|---|
+| `theme.json` | Kleuren, lettertypes, lettergroottes en knopstijl. De kleurkiezer is beperkt tot de huisstijlkleuren. |
+| `style.css` | Kleine aanvullingen: vaste header, uitklapblokken bij de vragen, ronde bestuursfoto's, raster voor sponsorlogo's, gekleurde labels per bouw. |
+| `functions.php` | Laadt de stijlen, voegt de patrooncategorie "Jeugdvakantiewerk" toe, zet de online patronenbibliotheek uit en **zorgt dat Redacteuren de homepage-secties niet kunnen ontgrendelen, verplaatsen of verwijderen en niet in de code-editor kunnen werken** (Beheerders kunnen dat wel). |
+| `parts/header.html`, `parts/footer.html` | Header met menu (links naar de homepage-secties en het Programmaboek), footer met contactgegevens, Facebook en een link naar de privacyverklaring. |
+| `templates/front-page.html` | Homepage: header → pagina-inhoud op volle breedte → footer (zonder paginatitel). |
+| `templates/coming-soon.html` | Tijdelijke pagina voor de coming soon-modus (zie hieronder). |
+| `patterns/` | Homepage-secties (openingsbeeld, In het kort, Vrijwilligers, Bestuur, Sponsoren, Vragen, Volg ons, Contact), het patroon "Complete homepage JVW" met alles bij elkaar, en startinhoud voor de pagina's Programmaboek, Overnachting Groen en Privacyverklaring. |
+| `assets/images` | Geoptimaliseerde foto's van de oude site (2,7 MB in plaats van ±30 MB), bestuursfoto's en 37 sponsorlogo's. |
+| `assets/docs` | Regels & afspraken kaartverkoop (pdf) en privacyverklaring (pdf). |
+
+Het fotoarchief van 2011–2014 en de programmaboekjes van 2017/2019 zitten er bewust **niet** in.
+
+## Installeren (op 42analytics.nl)
+
+1. Controleer of **Twenty Twenty-Five** geïnstalleerd is (Weergave → Thema's; het zit standaard in WordPress 6.7 en nieuwer).
+2. Weergave → Thema's → **Nieuw thema toevoegen** → **Thema uploaden** → kies `jvw-loonopzand.zip` → **Nu installeren** → **Activeren**.
+3. Instellingen → Permalinks → kies **Berichtnaam** → Wijzigingen opslaan.
+4. Pagina's → **Nieuwe pagina**, titel **Home** → kies in het venster met patronen **"Complete homepage JVW"** (of via + → Patronen → Jeugdvakantiewerk). Publiceren.
+5. Maak deze pagina's aan met precies deze slug (paginapermalink), elk met het bijbehorende patroon:
+   - `programmaboek` → "Pagina Programmaboek"
+   - `overnachting-groen` → "Pagina Overnachting Groen"
+   - `privacyverklaring` → "Pagina Privacyverklaring"
+6. Instellingen → Lezen → **"Je homepage toont"**: kies **Een statische pagina** → Homepagina: **Home** → Wijzigingen opslaan.
+7. Instellingen → Algemeen → **Sitetitel**: `Jeugdvakantiewerk` (wordt getoond in header en footer).
+8. Gebruikers: geef **Marcel** de rol **Beheerder** en de andere bestuursleden de rol **Redacteur** (zie "Rollen" hieronder).
+
+## Rollen
+
+| | Pagina's (tekst, foto's) | Patronen | Templates (header, footer, menu) |
+|---|---|---|---|
+| **Beheerder** (Marcel) | ✅ alles | ✅ | ✅ |
+| **Redacteur** (overige bestuursleden) | ✅ alle pagina's, ook die van anderen | ⚠️ alleen eigen opgeslagen patronen | ❌ |
+| **Auteur** | ❌ geen pagina's, alleen eigen berichten | ⚠️ alleen eigen | ❌ |
+
+- **Marcel is Beheerder** omdat hij de routine-updates doet (WordPress, plugins, thema) en dat kan alleen een Beheerder. Een Beheerder kan ook het menu, de header en de footer aanpassen en vergrendelde secties ontgrendelen.
+- **Redacteuren** kunnen alle tekst en foto's op de pagina's aanpassen (data, vragen, bestuur, sponsoren). Ze kunnen secties niet verplaatsen of verwijderen en niet in de code-editor werken, zodat de opmaak niet kapotgaat.
+- **Auteur** niet gebruiken: die rol kan geen pagina's bewerken. Alleen zinvol als er later een nieuwsrubriek (berichten) komt.
+- De **themapatronen** (met slotje) kan niemand in de admin bewerken, ook een Beheerder niet. Pas de inhoud aan op de pagina zelf. Een eigen bewerkbare versie maak je via ⋮ → **Dupliceren**. Het origineel wijzigen kan alleen in `patterns/*.php` en daarna het thema opnieuw uploaden.
+- Templates openzetten voor Redacteuren (bijv. met de plugin Members of User Role Editor) raden we af: dat geeft toegang tot de hele Site Editor, inclusief kleuren, lettertypes en alle templates.
+
+## Zo werken redacteuren ermee
+
+- Tekst: klik erop en typ.
+- Foto's (openingsbeeld, bestuur): klik op de afbeelding → **Vervangen** → uploaden.
+- Sponsor toevoegen: klik op de galerij met logo's → **Toevoegen** → logo uploaden en de bedrijfsnaam invullen als alternatieve tekst.
+- Nieuwe vraag: selecteer een bestaand vraagblok → **Dupliceren** (Ctrl+Shift+D) → aanpassen.
+- De secties zelf kunnen Redacteuren niet verplaatsen of verwijderen. Dat is zo bedoeld. Moet er toch een sectie weg of verschuiven, dan doet een Beheerder dat: selecteer de sectie → ⋮ → **Ontgrendelen**.
+- Menu, header en footer aanpassen kan alleen een Beheerder (Weergave → Editor → Patronen → Template-onderdelen).
+- Geüploade afbeeldingen komen in de **Mediabibliotheek**; de startafbeeldingen staan in de themamap. Een foto vervangen verandert dus niets aan het thema.
+
+## Sectie "Volg ons" (Facebook en Instagram)
+
+Vanaf versie 1.2.0. Een donkerpaarse balk met een korte oproep, knoppen naar Facebook en Instagram en drie foto's die naar de social media linken. Er wordt **niets van Facebook of Instagram geladen**, alleen gewone links: geen trackingcookies, geen cookiebanner nodig.
+
+**Adressen instellen (Beheerder):** Instellingen → Algemeen → **Facebook-pagina** en **Instagram-account** → Wijzigingen opslaan. Laat Instagram leeg zolang er geen account is; dan verschijnt er geen Instagram-knop.
+
+**In de blokeditor:** + → Patronen → Jeugdvakantiewerk → **Volg ons**. Op een nieuwe homepage zit de sectie al in "Complete homepage JVW" (tussen Vragen en Contact). Op een bestaande homepage voeg je hem zelf toe. De sectie heeft het anker `social`, dus een menu-item `/#social` springt ernaartoe.
+Let op: het patroon neemt de adressen over op het moment dat je het invoegt. Verander je later een adres, pas dan ook de knoppen in de pagina aan (of verwijder de sectie en voeg hem opnieuw in).
+
+**In Elementor:** sleep de widget **Shortcode** op de pagina en vul in:
+
+```
+[jvw_volg_ons]
+```
+
+De shortcode toont dezelfde sectie en gebruikt altijd de actuele adressen uit Instellingen → Algemeen. De tekst en foto's van de shortcode-versie zijn niet in Elementor aan te passen; wil je dat, bouw de sectie dan na met Elementor-widgets (Kop, Tekst, Knop, Afbeelding).
+
+## Coming soon-modus (tijdelijk de site verbergen)
+
+Vanaf versie 1.1.0 kun je de site afschermen terwijl je er nog aan werkt.
+
+1. Instellingen → Lezen → vink **"Coming soon-pagina tonen aan bezoekers"** aan → Wijzigingen opslaan.
+2. Bezoekers die niet ingelogd zijn zien op **elke** pagina alleen de coming soon-pagina (foto met paarse waas, "Onze nieuwe website komt eraan", knoppen naar Facebook en mail).
+3. Ingelogde Beheerders en Redacteuren zien gewoon de echte site. Beheerders zien bovenin een rode melding **"Coming soon staat AAN"** zolang de modus aan is (Redacteuren zien die melding niet).
+4. Tekst aanpassen: Weergave → Editor → Templates → **coming-soon**.
+5. Live gaan: vinkje uit → opslaan.
+
+Technisch: de site antwoordt dan met HTTP 503 ("tijdelijk niet beschikbaar") en `noindex`, zodat Google de tijdelijke pagina niet opneemt. `wp-login.php` en `wp-admin` blijven gewoon bereikbaar.
+
+Let op: controleer na het aanzetten in een **privévenster** (niet ingelogd) of je de coming soon-pagina ziet. Gebruikt de server een cache (bijv. een cacheplugin of iets wat Willem heeft ingesteld), leeg die dan eerst.
+
+## Inhoud om met het bestuur te controleren vóór livegang
+
+- Bestuurslijst (op de oude site stond "nog niet volledig up-to-date"; Marcel en Stephanie staan allebei als Voorzitter).
+- Kerncijfers (70 vrijwilligers, 21 sponsoren – maar er zijn 37 logo's).
+- Data van de week in het openingsbeeld (17–21 augustus 2026) en de prijs van een kaartje (€ 20).
+- Verwijderd: de Corona-vraag (2021), "kaartverkoop 16–31 mei 2020" (vervangen door een algemeen antwoord) en links naar formulieren uit 2018/2019/2020.
+- **Knop "Inschrijven kinderen"** verwijst naar het Airtable-formulier dat (uitgecommentarieerd) op de oude site stond. Controleer of dit het actuele formulier is. Op de oude site stonden *alle* inschrijfknoppen uit; vroeger is ook een kaartverkoop via `jvwloz.kooptickets.shop` gebruikt.
+- **"Meld je aan als vrijwilliger"** opent voorlopig een e-mail; wordt in fase 4 vervangen door een echt formulier.
+- In de footer staat alleen Facebook; voeg Instagram toe zodra het account bekend is (Weergave → Editor → Patronen → Template-onderdelen → Footer → klik op de social-icoontjes → + → Instagram). Vul het adres ook in bij Instellingen → Algemeen voor de sectie "Volg ons".
+- De privacyverklaring (pdf) komt van de oude site en moet herzien worden (er staat iets in over cookies/tracking; controleer wat de nieuwe site echt gebruikt).
+- Foto's van kinderen: ga na of de organisatie toestemming heeft voor de foto's die getoond worden.
+
+## Getest
+
+- Alle patronen, template-onderdelen en templates gevalideerd met `@wordpress/blocks` 17.2.0 / `@wordpress/block-library` 12.2.0 (dezelfde controle die de blokeditor doet): **0 ongeldige blokken**.
+- Weergegeven op WordPress 6.6 met Twenty Twenty-Four als tijdelijke parent (wordpress.org was niet bereikbaar vanuit de testomgeving), op desktop (1366 px) en mobiel (390 px). **Nog niet getest met Twenty Twenty-Five / op de echte server**: doe na stap 6 een visuele controle.

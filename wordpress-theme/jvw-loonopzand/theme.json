@@ -1,0 +1,171 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1200px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"custom": false,
+			"customGradient": false,
+			"palette": [
+				{ "slug": "base", "color": "#FFFFFF", "name": "Wit" },
+				{ "slug": "contrast", "color": "#231A29", "name": "Bijna zwart" },
+				{ "slug": "accent-1", "color": "#8E44AD", "name": "Paars" },
+				{ "slug": "accent-2", "color": "#612E76", "name": "Donkerpaars" },
+				{ "slug": "accent-3", "color": "#F6EFF9", "name": "Lichtpaars (achtergrond)" },
+				{ "slug": "accent-4", "color": "#5E5566", "name": "Grijs (tekst)" },
+				{ "slug": "accent-5", "color": "#E6D5EE", "name": "Lila (randen)" },
+				{ "slug": "accent-6", "color": "#F2C200", "name": "Zonnegeel (accent)" }
+			]
+		},
+		"typography": {
+			"customFontSize": false,
+			"fontFamilies": [
+				{
+					"name": "Open Sans",
+					"slug": "open-sans",
+					"fontFamily": "\"Open Sans\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Open Sans",
+							"fontStyle": "normal",
+							"fontWeight": "300 800",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/open-sans-latin-wght-normal.woff2" ]
+						},
+						{
+							"fontFamily": "Open Sans",
+							"fontStyle": "italic",
+							"fontWeight": "300 800",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/open-sans-latin-wght-italic.woff2" ]
+						}
+					]
+				},
+				{
+					"name": "Oswald",
+					"slug": "oswald",
+					"fontFamily": "Oswald, \"Arial Narrow\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Oswald",
+							"fontStyle": "normal",
+							"fontWeight": "200 700",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/oswald-latin-wght-normal.woff2" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "size": "0.9rem", "name": "Klein" },
+				{ "slug": "medium", "size": "1.05rem", "name": "Normaal" },
+				{ "slug": "large", "size": "1.35rem", "fluid": { "min": "1.2rem", "max": "1.35rem" }, "name": "Groot" },
+				{ "slug": "x-large", "size": "2.2rem", "fluid": { "min": "1.7rem", "max": "2.2rem" }, "name": "Extra groot" },
+				{ "slug": "xx-large", "size": "3.6rem", "fluid": { "min": "2.4rem", "max": "3.6rem" }, "name": "Kop" }
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|contrast"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|open-sans",
+			"fontSize": "var:preset|font-size|medium",
+			"lineHeight": "1.65",
+			"letterSpacing": "0"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|oswald",
+					"fontWeight": "600",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.02em",
+					"lineHeight": "1.15"
+				},
+				"color": { "text": "var:preset|color|accent-2" }
+			},
+			"h1": { "typography": { "fontSize": "var:preset|font-size|xx-large" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|x-large" } },
+			"h3": { "typography": { "fontSize": "var:preset|font-size|large" } },
+			"link": {
+				"color": { "text": "var:preset|color|accent-1" },
+				"typography": { "textDecoration": "underline" },
+				":hover": { "color": { "text": "var:preset|color|accent-2" } }
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|accent-1",
+					"text": "var:preset|color|base"
+				},
+				"border": { "radius": "4px" },
+				"typography": {
+					"fontFamily": "var:preset|font-family|oswald",
+					"fontWeight": "500",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.04em",
+					"fontSize": "1rem"
+				},
+				"spacing": { "padding": { "top": "0.7em", "bottom": "0.7em", "left": "1.4em", "right": "1.4em" } },
+				":hover": {
+					"color": {
+						"background": "var:preset|color|accent-2",
+						"text": "var:preset|color|base"
+					}
+				},
+				":focus": {
+					"color": {
+						"background": "var:preset|color|accent-2",
+						"text": "var:preset|color|base"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|oswald",
+					"fontWeight": "600",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.06em",
+					"fontSize": "1.5rem"
+				}
+			},
+			"core/navigation": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|oswald",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.04em",
+					"fontSize": "0.95rem",
+					"fontWeight": "500"
+				}
+			},
+			"core/button": {
+				"variations": {
+					"outline": {
+						"color": {
+							"background": "transparent",
+							"text": "currentColor"
+						},
+						"border": { "color": "currentColor", "width": "2px", "style": "solid" }
+					}
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	],
+	"customTemplates": [
+		{ "name": "page-volle-breedte", "title": "Pagina - volle breedte zonder titel", "postTypes": [ "page" ] }
+	]
+}
