@@ -1,0 +1,162 @@
+# Webalizer V2.01-10 Incremental Data - 08/16/2016 10:58:13
+2016 8 16 10 58 13
+38 36 1 16 4 1 176388 22 1 0
+1 59 59 16 16
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+38 36 176388 1 22 1
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+38 36 176388 22
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0
+0
+0
+36
+0
+0
+0
+0
+0
+0
+0
+0
+2
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+# -urls- 
+/
+0 21 0 57299 0 0
+/dist/js/sb-admin-2.js
+0 1 0 848 0 0
+/bower_components/morrisjs/morris.min.js
+0 1 0 10371 0 0
+/login.php
+0 1 0 1211 0 0
+/bower_components/morrisjs/morris.css
+0 1 0 587 0 0
+/bower_components/bootstrap/dist/css/bootstrap.min.css
+0 1 0 20089 0 0
+/dist/css/timeline.css
+0 1 0 1134 0 0
+/bower_components/metisMenu/dist/metisMenu.min.css
+0 1 0 700 0 0
+/favicon.ico
+0 1 0 539 0 0
+/bower_components/font-awesome/css/font-awesome.min.css
+0 1 0 5379 0 0
+/bower_components/jquery/dist/jquery.min.js
+0 1 0 29909 0 0
+/bower_components/raphael/raphael-min.js
+0 1 0 32459 0 0
+/js/morris-data.js
+0 1 0 920 0 0
+/bower_components/bootstrap/dist/js/bootstrap.min.js
+0 1 0 10116 0 0
+/dist/css/sb-admin-2.css
+0 1 0 1822 0 0
+/bower_components/metisMenu/dist/metisMenu.min.js
+0 1 0 1156 0 0
+# End Of Table - urls
+# -sites- (monthly)
+83.81.187.35
+0 38 36 176388 1 1471345093
+/
+# End Of Table - sites (monthly)
+# -sites- (daily)
+83.81.187.35
+0 38 36 176388 1 1471345093
+/
+# End Of Table - sites (daily)
+# -referrers- 
+- (Direct Request)
+0 4
+http://tekst.jeugdvakantiewerkloonopzand.nl/login.php
+0 11
+http://tekst.jeugdvakantiewerkloonopzand.nl/
+0 12
+http://tekst.jeugdvakantiewerkloonopzand.nl/index.php
+0 11
+# End Of Table - referrers
+# -agents- 
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 
+0 38
+# End Of Table - agents
+# -search strings- 
+# End Of Table - search strings
+# -usernames- 
+# End Of Table - usernames

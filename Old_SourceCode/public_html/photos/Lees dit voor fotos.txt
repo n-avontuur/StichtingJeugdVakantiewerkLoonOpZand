@@ -1,0 +1,25 @@
+Mappenstructuur:
+
+- jaartal
+    - 1_dag
+        - thumb
+            foto1
+            foto2
+        foto1
+        foto2
+    - 2_dag
+        
+        
+Bijvoorbeeld:
+- 2012
+    - 1_maandag
+        - thumb
+            foto1.jpg
+        foto1.jpg
+    - 2_dinsdag
+    - 3_woensdag
+    
+Let op:
+De thumbs in 'thumb' moeten 150x150 pixels zijn
+De gewone foto's moeten 800x800.
+De namen van de dagen kunnen geordend worden door er een 1_ of 2_ voor te zetten.
