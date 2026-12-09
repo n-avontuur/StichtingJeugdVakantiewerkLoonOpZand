@@ -141,6 +141,19 @@ add_action( 'wp_enqueue_scripts', function () {
 		if (e.key !== 'Escape' || document.querySelector('.flatpickr-calendar.open')) { return; }
 		sluit(open());
 	});
+	// Sluiten zonder te verspringen: de sluitknop linkt (zonder JavaScript) naar
+	// #kinderen of #vrijwilligers, en dan scrolt de browser naar die kaart. Hier
+	// gaan we naar een anker dat niet bestaat (#_): de pop-up sluit en de pagina
+	// blijft staan. Daarna halen we #_ weer uit het adres.
+	document.addEventListener('click', function (e) {
+		var knop = e.target.closest && e.target.closest('.jvw-popup-sluiten');
+		if (!knop) { return; }
+		e.preventDefault();
+		var y = window.scrollY;
+		location.replace('#_');
+		history.replaceState(null, '', location.pathname + location.search);
+		if (window.scrollY !== y) { window.scrollTo({ top: y, behavior: 'instant' }); }
+	});
 	document.addEventListener('click', function (e) {
 		var p = open();
 		if (p && e.target === p) { sluit(p); }

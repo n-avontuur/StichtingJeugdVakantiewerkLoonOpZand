@@ -38,6 +38,12 @@ function jvw_vaste_paginas() {
  */
 function jvw_wijzigingen() {
 	return array(
+		'1.3.6' => array(
+			'tekst' => array(
+				'Pagina Inschrijven: als je een pop-up sluit (kruisje, Esc of ernaast klikken), blijft de pagina staan waar hij was en springt hij niet meer naar beneden.',
+			),
+			'reset' => array(),
+		),
 		'1.3.5' => array(
 			'tekst' => array(
 				'Nieuw in Instellingen → Jeugdvakantiewerk: "Inschrijving kinderen open tot en met". Na die datum sluit de inschrijving voor kinderen. Leeg laten = tot en met de laatste dag van de week.',
