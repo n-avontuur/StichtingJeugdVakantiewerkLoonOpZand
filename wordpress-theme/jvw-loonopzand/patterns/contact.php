@@ -3,12 +3,12 @@
  * Title: Contact en regels
  * Slug: jvw-loonopzand/contact
  * Categories: jvw, contact
- * Description: Contactgegevens, links naar Facebook en de documenten met regels en afspraken.
+ * Description: Losse sectie met contactgegevens en documenten. Niet nodig op de homepage: die gegevens staan al in de footer (anker #contact).
  */
 $docs = get_stylesheet_directory_uri() . '/assets/docs/';
 ?>
-<!-- wp:group {"tagName":"section","anchor":"contact","align":"full","className":"jvw-section","lock":{"move":true,"remove":true},"style":{"spacing":{"padding":{"top":"clamp(3rem, 8vw, 5.5rem)","bottom":"clamp(3rem, 8vw, 5.5rem)","left":"1.5rem","right":"1.5rem"}}},"backgroundColor":"accent-3","layout":{"type":"constrained","contentSize":"1000px"}} -->
-<section id="contact" class="wp-block-group alignfull jvw-section has-accent-3-background-color has-background" style="padding-top:clamp(3rem, 8vw, 5.5rem);padding-right:1.5rem;padding-bottom:clamp(3rem, 8vw, 5.5rem);padding-left:1.5rem">
+<!-- wp:group {"tagName":"section","anchor":"contactgegevens","align":"full","className":"jvw-section","lock":{"move":true,"remove":true},"style":{"spacing":{"padding":{"top":"clamp(3rem, 8vw, 5.5rem)","bottom":"clamp(3rem, 8vw, 5.5rem)","left":"1.5rem","right":"1.5rem"}}},"backgroundColor":"accent-3","layout":{"type":"constrained","contentSize":"1000px"}} -->
+<section id="contactgegevens" class="wp-block-group alignfull jvw-section has-accent-3-background-color has-background" style="padding-top:clamp(3rem, 8vw, 5.5rem);padding-right:1.5rem;padding-bottom:clamp(3rem, 8vw, 5.5rem);padding-left:1.5rem">
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"clamp(2.5rem, 6vw, 4rem)"}}}} -->
 <div class="wp-block-columns">
 <!-- wp:column -->

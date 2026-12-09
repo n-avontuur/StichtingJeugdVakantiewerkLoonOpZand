@@ -129,6 +129,56 @@ add_shortcode( 'jvw_volg_ons', function () {
 
 /**
  * ---------------------------------------------------------------------------
+ * Maker van de website (credit onderaan de footer)
+ * ---------------------------------------------------------------------------
+ * Shortcode [jvw_maker] staat in parts/footer.html.
+ * Het e-mailadres wordt NIET in de code of in de HTML gezet: het staat in
+ * Instellingen → Algemeen → "E-mail maker website" en komt alleen versleuteld
+ * (omgekeerd + base64) in de pagina. Pas bij een klik zet een klein script het
+ * om naar een mailto-link, zodat spambots die HTML scrapen het adres niet vinden.
+ */
+define( 'JVW_MAKER_NAAM', 'n.avontuur' );
+
+add_action( 'admin_init', function () {
+	register_setting( 'general', 'jvw_maker_email', array(
+		'type'              => 'string',
+		'sanitize_callback' => 'sanitize_email',
+		'default'           => '',
+	) );
+	add_settings_field(
+		'jvw_maker_email',
+		__( 'E-mail maker website', 'jvw-loonopzand' ),
+		function () {
+			printf(
+				'<input type="email" class="regular-text" name="jvw_maker_email" id="jvw_maker_email" value="%s" />',
+				esc_attr( get_option( 'jvw_maker_email', '' ) )
+			);
+			echo '<p class="description">' . esc_html__( 'Wordt onderaan de site als klikbare naam getoond, maar staat niet leesbaar in de pagina (beschermd tegen spam). Leeg laten = alleen de naam.', 'jvw-loonopzand' ) . '</p>';
+		},
+		'general',
+		'default',
+		array( 'label_for' => 'jvw_maker_email' )
+	);
+} );
+
+add_shortcode( 'jvw_maker', function () {
+	$naam  = esc_html( JVW_MAKER_NAAM );
+	$email = get_option( 'jvw_maker_email', '' );
+
+	if ( ! is_email( $email ) ) {
+		return '<span class="jvw-maker">' . esc_html__( 'Website gemaakt door', 'jvw-loonopzand' ) . ' ' . $naam . '</span>';
+	}
+
+	$code = base64_encode( strrev( $email ) );
+	wp_register_script( 'jvw-maker', false, array(), null, true );
+	wp_enqueue_script( 'jvw-maker' );
+	wp_add_inline_script( 'jvw-maker', "document.addEventListener('click',function(e){var a=e.target.closest('a[data-jvw-m]');if(!a)return;e.preventDefault();location.href='mailto:'+atob(a.getAttribute('data-jvw-m')).split('').reverse().join('');});" );
+
+	return '<span class="jvw-maker">' . esc_html__( 'Website gemaakt door', 'jvw-loonopzand' ) . ' <a href="#" rel="nofollow" data-jvw-m="' . esc_attr( $code ) . '">' . $naam . '</a></span>';
+} );
+
+/**
+ * ---------------------------------------------------------------------------
  * Coming soon-modus
  * ---------------------------------------------------------------------------
  * Aan/uit: Instellingen → Lezen → "Coming soon-pagina tonen".

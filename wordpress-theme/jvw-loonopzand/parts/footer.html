@@ -1,43 +1,57 @@
-<!-- wp:group {"tagName":"footer","align":"full","style":{"spacing":{"padding":{"top":"clamp(2.5rem, 6vw, 4rem)","bottom":"1.5rem","left":"1.5rem","right":"1.5rem"}},"elements":{"link":{"color":{"text":"var:preset|color|base"}}}},"backgroundColor":"accent-2","textColor":"base","layout":{"type":"constrained","contentSize":"1200px"}} -->
-<footer class="wp-block-group alignfull has-base-color has-accent-2-background-color has-text-color has-background has-link-color" style="padding-top:clamp(2.5rem, 6vw, 4rem);padding-right:1.5rem;padding-bottom:1.5rem;padding-left:1.5rem">
-<!-- wp:columns -->
-<div class="wp-block-columns">
-<!-- wp:column -->
-<div class="wp-block-column">
-<!-- wp:site-title {"level":0,"style":{"typography":{"textDecoration":"none"}}} /-->
-<!-- wp:paragraph {"fontSize":"small"} -->
-<p class="has-small-font-size">Elk jaar een gezellige zomerweek voor alle basisschoolkinderen uit Loon op Zand.</p>
+<!-- wp:group {"tagName":"footer","anchor":"contact","align":"full","className":"jvw-footer","style":{"elements":{"link":{"color":{"text":"var:preset|color|base"}}}},"backgroundColor":"accent-2","textColor":"base","layout":{"type":"constrained"}} -->
+<footer id="contact" class="wp-block-group alignfull jvw-footer has-base-color has-accent-2-background-color has-text-color has-background has-link-color">
+<!-- wp:columns {"align":"wide"} -->
+<div class="wp-block-columns alignwide">
+<!-- wp:column {"width":"42%"} -->
+<div class="wp-block-column" style="flex-basis:42%">
+<!-- wp:paragraph {"className":"jvw-footer-title"} -->
+<p class="jvw-footer-title">Tot deze zomer!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"textColor":"accent-5"} -->
+<p class="has-accent-5-color has-text-color">Stichting Jeugdvakantiewerk Loon op Zand<br>Immerseelstraat 15, 5175 CH Loon op Zand</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column">
-<!-- wp:heading {"level":3,"textColor":"base","fontSize":"medium"} -->
-<h3 class="wp-block-heading has-base-color has-text-color has-medium-font-size">Contact</h3>
+<!-- wp:heading {"level":2,"textColor":"base","fontSize":"large"} -->
+<h2 class="wp-block-heading has-base-color has-text-color has-large-font-size">Contact</h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph {"fontSize":"small"} -->
-<p class="has-small-font-size">Stichting Jeugdvakantiewerk Loon op Zand<br>Immerseelstraat 15, 5175 CH Loon op Zand<br><a href="mailto:info@jeugdvakantiewerkloonopzand.nl">info@jeugdvakantiewerkloonopzand.nl</a></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:column -->
 
-<!-- wp:column -->
-<div class="wp-block-column">
-<!-- wp:heading {"level":3,"textColor":"base","fontSize":"medium"} -->
-<h3 class="wp-block-heading has-base-color has-text-color has-medium-font-size">Volg ons</h3>
-<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><a href="mailto:info@jeugdvakantiewerkloonopzand.nl">info@jeugdvakantiewerkloonopzand.nl</a></p>
+<!-- /wp:paragraph -->
+
 <!-- wp:social-links {"iconColor":"accent-2","iconColorValue":"#612E76","iconBackgroundColor":"base","iconBackgroundColorValue":"#FFFFFF","openInNewTab":true,"className":"is-style-default"} -->
 <ul class="wp-block-social-links has-icon-color has-icon-background-color is-style-default">
 <!-- wp:social-link {"url":"https://www.facebook.com/jeugdvakantiewerkloonopzand/","service":"facebook","label":"Facebook"} /-->
 </ul>
 <!-- /wp:social-links -->
-<!-- wp:paragraph {"fontSize":"small"} -->
-<p class="has-small-font-size"><a href="/privacyverklaring/">Privacyverklaring</a></p>
+</div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:heading {"level":2,"textColor":"base","fontSize":"large"} -->
+<h2 class="wp-block-heading has-base-color has-text-color has-large-font-size">Regels &amp; privacy</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="/wp-content/themes/jvw-loonopzand/assets/docs/regels-en-afspraken-kaartverkoop.pdf">Regels en afspraken kaartverkoop</a> (pdf)<br><a href="/privacyverklaring/">Privacyverklaring</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
 </div>
 <!-- /wp:columns -->
+
+<!-- wp:group {"align":"wide","className":"jvw-footer-credit","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide jvw-footer-credit">
+<!-- wp:shortcode -->
+[jvw_maker]
+<!-- /wp:shortcode -->
+</div>
+<!-- /wp:group -->
 </footer>
 <!-- /wp:group -->

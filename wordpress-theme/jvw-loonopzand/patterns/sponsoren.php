@@ -3,14 +3,14 @@
  * Title: Sponsoren
  * Slug: jvw-loonopzand/sponsoren
  * Categories: jvw, gallery
- * Description: Tekst over sponsoring en een raster met sponsorlogo's. Logo toevoegen: klik op de galerij en kies 'Toevoegen'.
+ * Description: Wit paneel met ronde bovenhoeken: tekst over sponsoring en een raster met sponsorlogo's. Logo toevoegen: klik op de galerij en kies 'Toevoegen'.
  */
 $dir = get_stylesheet_directory_uri() . '/assets/images/sponsoren/';
 ?>
-<!-- wp:group {"tagName":"section","anchor":"sponsoren","align":"full","className":"jvw-section","lock":{"move":true,"remove":true},"style":{"spacing":{"padding":{"top":"clamp(3rem, 8vw, 5.5rem)","bottom":"clamp(3rem, 8vw, 5.5rem)","left":"1.5rem","right":"1.5rem"},"blockGap":"1.5rem"}},"backgroundColor":"accent-3","layout":{"type":"constrained"}} -->
-<section id="sponsoren" class="wp-block-group alignfull jvw-section has-accent-3-background-color has-background" style="padding-top:clamp(3rem, 8vw, 5.5rem);padding-right:1.5rem;padding-bottom:clamp(3rem, 8vw, 5.5rem);padding-left:1.5rem">
+<!-- wp:group {"tagName":"section","anchor":"sponsoren","align":"full","className":"jvw-section jvw-panel jvw-panel--top","lock":{"move":true,"remove":true},"style":{"spacing":{"blockGap":"1.25rem"}},"backgroundColor":"base","layout":{"type":"constrained"}} -->
+<section id="sponsoren" class="wp-block-group alignfull jvw-section jvw-panel jvw-panel--top has-base-background-color has-background">
 <!-- wp:heading {"textAlign":"center"} -->
-<h2 class="wp-block-heading has-text-align-center">Sponsoren</h2>
+<h2 class="wp-block-heading has-text-align-center">Dankzij onze sponsoren</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"align":"center"} -->

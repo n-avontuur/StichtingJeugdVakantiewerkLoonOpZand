@@ -4,7 +4,7 @@
 	"settings": {
 		"appearanceTools": true,
 		"layout": {
-			"contentSize": "760px",
+			"contentSize": "820px",
 			"wideSize": "1200px"
 		},
 		"color": {
@@ -13,14 +13,46 @@
 			"custom": false,
 			"customGradient": false,
 			"palette": [
-				{ "slug": "base", "color": "#FFFFFF", "name": "Wit" },
-				{ "slug": "contrast", "color": "#231A29", "name": "Bijna zwart" },
-				{ "slug": "accent-1", "color": "#8E44AD", "name": "Paars" },
-				{ "slug": "accent-2", "color": "#612E76", "name": "Donkerpaars" },
-				{ "slug": "accent-3", "color": "#F6EFF9", "name": "Lichtpaars (achtergrond)" },
-				{ "slug": "accent-4", "color": "#5E5566", "name": "Grijs (tekst)" },
-				{ "slug": "accent-5", "color": "#E6D5EE", "name": "Lila (randen)" },
-				{ "slug": "accent-6", "color": "#F2C200", "name": "Zonnegeel (accent)" }
+				{
+					"slug": "base",
+					"color": "#FFFFFF",
+					"name": "Wit"
+				},
+				{
+					"slug": "contrast",
+					"color": "#231A29",
+					"name": "Bijna zwart"
+				},
+				{
+					"slug": "accent-1",
+					"color": "#8E44AD",
+					"name": "Paars"
+				},
+				{
+					"slug": "accent-2",
+					"color": "#612E76",
+					"name": "Donkerpaars"
+				},
+				{
+					"slug": "accent-3",
+					"color": "#F6EFF9",
+					"name": "Lichtpaars (achtergrond)"
+				},
+				{
+					"slug": "accent-4",
+					"color": "#5E5566",
+					"name": "Grijs (tekst)"
+				},
+				{
+					"slug": "accent-5",
+					"color": "#E6D5EE",
+					"name": "Lila (randen)"
+				},
+				{
+					"slug": "accent-6",
+					"color": "#F2C200",
+					"name": "Zonnegeel (accent)"
+				}
 			]
 		},
 		"typography": {
@@ -36,14 +68,18 @@
 							"fontStyle": "normal",
 							"fontWeight": "300 800",
 							"fontDisplay": "swap",
-							"src": [ "file:./assets/fonts/open-sans-latin-wght-normal.woff2" ]
+							"src": [
+								"file:./assets/fonts/open-sans-latin-wght-normal.woff2"
+							]
 						},
 						{
 							"fontFamily": "Open Sans",
 							"fontStyle": "italic",
 							"fontWeight": "300 800",
 							"fontDisplay": "swap",
-							"src": [ "file:./assets/fonts/open-sans-latin-wght-italic.woff2" ]
+							"src": [
+								"file:./assets/fonts/open-sans-latin-wght-italic.woff2"
+							]
 						}
 					]
 				},
@@ -57,23 +93,57 @@
 							"fontStyle": "normal",
 							"fontWeight": "200 700",
 							"fontDisplay": "swap",
-							"src": [ "file:./assets/fonts/oswald-latin-wght-normal.woff2" ]
+							"src": [
+								"file:./assets/fonts/oswald-latin-wght-normal.woff2"
+							]
 						}
 					]
 				}
 			],
 			"fontSizes": [
-				{ "slug": "small", "size": "0.9rem", "name": "Klein" },
-				{ "slug": "medium", "size": "1.05rem", "name": "Normaal" },
-				{ "slug": "large", "size": "1.35rem", "fluid": { "min": "1.2rem", "max": "1.35rem" }, "name": "Groot" },
-				{ "slug": "x-large", "size": "2.2rem", "fluid": { "min": "1.7rem", "max": "2.2rem" }, "name": "Extra groot" },
-				{ "slug": "xx-large", "size": "3.6rem", "fluid": { "min": "2.4rem", "max": "3.6rem" }, "name": "Kop" }
+				{
+					"slug": "small",
+					"size": "0.9rem",
+					"name": "Klein"
+				},
+				{
+					"slug": "medium",
+					"size": "1.05rem",
+					"name": "Normaal"
+				},
+				{
+					"slug": "large",
+					"size": "1.35rem",
+					"fluid": {
+						"min": "1.2rem",
+						"max": "1.35rem"
+					},
+					"name": "Groot"
+				},
+				{
+					"slug": "x-large",
+					"size": "2.2rem",
+					"fluid": {
+						"min": "1.7rem",
+						"max": "2.2rem"
+					},
+					"name": "Extra groot"
+				},
+				{
+					"slug": "xx-large",
+					"size": "3.6rem",
+					"fluid": {
+						"min": "2.4rem",
+						"max": "3.6rem"
+					},
+					"name": "Kop"
+				}
 			]
 		}
 	},
 	"styles": {
 		"color": {
-			"background": "var:preset|color|base",
+			"background": "var:preset|color|accent-3",
 			"text": "var:preset|color|contrast"
 		},
 		"typography": {
@@ -86,35 +156,66 @@
 			"heading": {
 				"typography": {
 					"fontFamily": "var:preset|font-family|oswald",
-					"fontWeight": "600",
-					"textTransform": "uppercase",
-					"letterSpacing": "0.02em",
-					"lineHeight": "1.15"
+					"fontWeight": "700",
+					"textTransform": "none",
+					"letterSpacing": "0",
+					"lineHeight": "1.08"
 				},
-				"color": { "text": "var:preset|color|accent-2" }
+				"color": {
+					"text": "var:preset|color|accent-2"
+				}
 			},
-			"h1": { "typography": { "fontSize": "var:preset|font-size|xx-large" } },
-			"h2": { "typography": { "fontSize": "var:preset|font-size|x-large" } },
-			"h3": { "typography": { "fontSize": "var:preset|font-size|large" } },
+			"h1": {
+				"typography": {
+					"fontSize": "var:preset|font-size|xx-large"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-large"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var:preset|font-size|large"
+				}
+			},
 			"link": {
-				"color": { "text": "var:preset|color|accent-1" },
-				"typography": { "textDecoration": "underline" },
-				":hover": { "color": { "text": "var:preset|color|accent-2" } }
+				"color": {
+					"text": "var:preset|color|accent-1"
+				},
+				"typography": {
+					"textDecoration": "underline"
+				},
+				":hover": {
+					"color": {
+						"text": "var:preset|color|accent-2"
+					}
+				}
 			},
 			"button": {
 				"color": {
 					"background": "var:preset|color|accent-1",
 					"text": "var:preset|color|base"
 				},
-				"border": { "radius": "4px" },
-				"typography": {
-					"fontFamily": "var:preset|font-family|oswald",
-					"fontWeight": "500",
-					"textTransform": "uppercase",
-					"letterSpacing": "0.04em",
-					"fontSize": "1rem"
+				"border": {
+					"radius": "999px"
 				},
-				"spacing": { "padding": { "top": "0.7em", "bottom": "0.7em", "left": "1.4em", "right": "1.4em" } },
+				"typography": {
+					"fontFamily": "var:preset|font-family|open-sans",
+					"fontWeight": "700",
+					"textTransform": "none",
+					"letterSpacing": "0",
+					"fontSize": "1.05rem"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.85em",
+						"bottom": "0.85em",
+						"left": "1.6em",
+						"right": "1.6em"
+					}
+				},
 				":hover": {
 					"color": {
 						"background": "var:preset|color|accent-2",
@@ -133,19 +234,19 @@
 			"core/site-title": {
 				"typography": {
 					"fontFamily": "var:preset|font-family|oswald",
-					"fontWeight": "600",
-					"textTransform": "uppercase",
-					"letterSpacing": "0.06em",
-					"fontSize": "1.5rem"
+					"fontWeight": "700",
+					"textTransform": "none",
+					"letterSpacing": "0.01em",
+					"fontSize": "1.4rem"
 				}
 			},
 			"core/navigation": {
 				"typography": {
-					"fontFamily": "var:preset|font-family|oswald",
-					"textTransform": "uppercase",
-					"letterSpacing": "0.04em",
+					"fontFamily": "var:preset|font-family|open-sans",
+					"textTransform": "none",
+					"letterSpacing": "0",
 					"fontSize": "0.95rem",
-					"fontWeight": "500"
+					"fontWeight": "600"
 				}
 			},
 			"core/button": {
@@ -155,17 +256,35 @@
 							"background": "transparent",
 							"text": "currentColor"
 						},
-						"border": { "color": "currentColor", "width": "2px", "style": "solid" }
+						"border": {
+							"color": "currentColor",
+							"width": "2px",
+							"style": "solid"
+						}
 					}
 				}
 			}
 		}
 	},
 	"templateParts": [
-		{ "name": "header", "title": "Header", "area": "header" },
-		{ "name": "footer", "title": "Footer", "area": "footer" }
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		}
 	],
 	"customTemplates": [
-		{ "name": "page-volle-breedte", "title": "Pagina - volle breedte zonder titel", "postTypes": [ "page" ] }
+		{
+			"name": "page-volle-breedte",
+			"title": "Pagina - volle breedte zonder titel",
+			"postTypes": [
+				"page"
+			]
+		}
 	]
 }

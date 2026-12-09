@@ -1,142 +1,435 @@
 /*
 Theme Name:   JVW Loon op Zand
-Description:  Child theme van Twenty Twenty-Five voor Stichting Jeugdvakantiewerk Loon op Zand. Paarse huisstijl, Oswald + Open Sans (lokaal gehost), vergrendelde homepage-secties die redacteuren wel kunnen bewerken maar niet kapot kunnen schuiven.
+Description:  Child theme van Twenty Twenty-Five voor Stichting Jeugdvakantiewerk Loon op Zand. Ontwerp "Zomerfeest": paarse huisstijl met zonnegeel, ronde vormen, Oswald + Open Sans (lokaal gehost), vergrendelde homepage-secties die redacteuren wel kunnen bewerken maar niet kapot kunnen schuiven.
 Template:     twentytwentyfive
-Version:      1.2.0
+Version:      1.3.1
+Author:       n.avontuur
 Requires at least: 6.7
 Requires PHP: 7.4
 License:      GPL-2.0-or-later
 Text Domain:  jvw-loonopzand
 */
 
-/* Vaste header bovenaan bij scrollen */
+/* ==========================================================================
+   Algemeen
+   ========================================================================== */
+
+/* Anker-links (#kort, #bestuur ...) niet onder de zwevende header laten verdwijnen */
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+}
+
+/* Homepage-secties sluiten naadloos op elkaar aan */
+.wp-block-post-content > .jvw-section,
+.wp-block-post-content > .jvw-section + * {
+	margin-block-start: 0 !important;
+}
+.wp-site-blocks > main + footer,
+.wp-site-blocks > * + .wp-block-template-part:last-child,
+.wp-site-blocks > main + .wp-block-template-part { margin-block-start: 0; }
+
+.jvw-section {
+	padding-top: clamp(3.5rem, 8vw, 5.5rem);
+	padding-bottom: clamp(3.5rem, 8vw, 5.5rem);
+	padding-left: 1.25rem;
+	padding-right: 1.25rem;
+}
+
+/* Witte panelen met ronde hoeken op de lichtpaarse achtergrond */
+.jvw-panel--top { border-radius: 48px 48px 0 0; }
+.jvw-panel--round { border-radius: 48px; }
+@media (max-width: 600px) {
+	.jvw-panel--top { border-radius: 28px 28px 0 0; }
+	.jvw-panel--round { border-radius: 28px; }
+}
+
+/* Knoppen: iets meer lucht tussen twee knoppen */
+.wp-block-buttons { gap: 0.75rem; }
+
+/* ==========================================================================
+   Header: witte zwevende balk
+   ========================================================================== */
+
 .jvw-header {
 	position: sticky;
 	top: 0;
 	z-index: 100;
-	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+	padding: 1rem 1rem 0;
 }
 body.admin-bar .jvw-header { top: 32px; }
 @media (max-width: 782px) {
 	body.admin-bar .jvw-header { top: 46px; }
 }
 
-/* Anker-links (#kort, #bestuur ...) niet onder de vaste header laten verdwijnen */
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-@media (prefers-reduced-motion: reduce) {
-	html { scroll-behavior: auto; }
+.jvw-header-bar {
+	border-radius: 999px;
+	padding: 0.55rem 0.6rem 0.55rem 1.4rem;
+	gap: 1rem;
+	box-shadow: 0 6px 24px rgba(97, 46, 118, 0.12);
 }
 
-/* Mobiel menu (overlay) in paars */
+/* Smallere schermen: menu mag over twee regels lopen */
+@media (max-width: 1180px) {
+	.jvw-header-bar { flex-wrap: wrap !important; border-radius: 28px; padding: 0.7rem 0.9rem 0.7rem 1.2rem; }
+	.jvw-header-bar .jvw-nav { order: 3; flex-basis: 100%; }
+}
+@media (max-width: 599px) {
+	.jvw-header-bar .jvw-nav { order: 0; flex-basis: auto; }
+	.jvw-header-bar { flex-wrap: nowrap !important; border-radius: 999px; }
+}
+
+/* Sitenaam met zonnetje */
+.jvw-header .wp-block-site-title a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	color: var(--wp--preset--color--accent-2);
+	text-decoration: none;
+	white-space: nowrap;
+}
+.jvw-header .wp-block-site-title a::before {
+	content: "";
+	flex: none;
+	width: 30px;
+	height: 30px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23F2C200' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F2C200'/%3E%3Cpath d='M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M6 26l3-3M23 9l3-3'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Menu-items */
+.jvw-header .jvw-nav a { color: var(--wp--preset--color--contrast); }
+.jvw-header .jvw-nav a:hover,
+.jvw-header .jvw-nav a:focus-visible { color: var(--wp--preset--color--accent-1); }
 .jvw-header .wp-block-navigation__responsive-container.is-menu-open {
 	background-color: var(--wp--preset--color--accent-2);
 	color: #fff;
 }
+.jvw-header .wp-block-navigation__responsive-container.is-menu-open a { color: #fff; }
 
-/* Cijfers in 'In het kort' */
-.jvw-stat .jvw-stat-number {
-	font-family: var(--wp--preset--font-family--oswald);
-	font-size: clamp(2.2rem, 5vw, 3.2rem);
-	font-weight: 600;
-	line-height: 1;
-	margin-bottom: 0.25rem;
+/* Knop Inschrijven in de header */
+.jvw-header-cta .wp-block-button__link {
+	white-space: nowrap;
+	padding: 0.65em 1.3em;
+	font-size: 0.95rem;
+}
+@media (max-width: 420px) {
+	.jvw-header-cta .wp-block-button__link { padding: 0.6em 0.9em; font-size: 0.85rem; }
+	.jvw-header .wp-block-site-title { font-size: 1.1rem !important; }
 }
 
-/* Uitklapblokken (FAQ en info) */
-.wp-block-details.jvw-fold {
-	border: 1px solid var(--wp--preset--color--accent-5);
-	border-left: 4px solid var(--wp--preset--color--accent-1);
-	border-radius: 4px;
-	padding: 0.9rem 1.2rem;
+/* ==========================================================================
+   Openingsbeeld
+   ========================================================================== */
+
+.jvw-hero { padding-top: clamp(2rem, 5vw, 3.5rem); }
+.jvw-hero-cols { gap: clamp(2rem, 5vw, 3.5rem); }
+
+.jvw-chip {
+	display: inline-block;
+	margin: 0;
+	padding: 0.35rem 0.95rem;
+	border-radius: 999px;
+	border: 2px solid var(--wp--preset--color--accent-5);
 	background: #fff;
-}
-.wp-block-details.jvw-fold summary {
-	font-weight: 700;
-	cursor: pointer;
 	color: var(--wp--preset--color--accent-2);
+	font-weight: 700;
+	font-size: 0.9rem;
 }
-.wp-block-details.jvw-fold[open] summary { margin-bottom: 0.6rem; }
+.jvw-hero .jvw-hero-title {
+	font-size: clamp(2.6rem, 6vw, 4.75rem);
+	line-height: 1.02;
+	margin-block: 1.25rem;
+}
+.jvw-lead {
+	font-size: 1.2rem;
+	color: var(--wp--preset--color--accent-4);
+	max-width: 34rem;
+}
 
-/* Bestuursfoto's rond */
-.jvw-bestuur .wp-block-image img {
-	border-radius: 50%;
-	aspect-ratio: 1;
+.jvw-hero-media { position: relative; padding: 1.5rem 0.5rem 1.5rem 0; }
+.jvw-blob { margin: 0; }
+.jvw-blob img {
+	display: block;
+	width: 100%;
+	height: clamp(300px, 36vw, 460px);
 	object-fit: cover;
-	border: 4px solid var(--wp--preset--color--accent-5);
+	border-radius: 40px 40px 40px 120px;
+}
+.jvw-blob--alt img {
+	height: clamp(280px, 32vw, 420px);
+	border-radius: 120px 40px 40px 40px;
 }
 
-/* Sponsorlogo's: gelijke hoogte, rustig grijs tot hover */
-.jvw-sponsors.wp-block-gallery .wp-block-image {
+/* Gele sticker met de datum */
+.jvw-sticker {
+	position: absolute;
+	top: 0;
+	right: -0.5rem;
+	box-sizing: border-box;
+	width: 150px;
+	height: 150px;
+	margin: 0;
+	padding-top: 44px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--accent-6);
+	color: var(--wp--preset--color--contrast);
+	text-align: center;
+	font-weight: 700;
+	font-size: 0.9rem;
+	line-height: 1.2;
+	transform: rotate(8deg);
+	box-shadow: 0 8px 20px rgba(35, 26, 41, 0.18);
+}
+.jvw-sticker strong {
+	display: block;
+	font-family: var(--wp--preset--font-family--oswald);
+	font-size: 1.9rem;
+	line-height: 1;
+	margin-bottom: 0.2rem;
+}
+/* Witte prijskaart */
+.jvw-price {
+	position: absolute;
+	bottom: 0;
+	left: 1.5rem;
+	margin: 0;
+	padding: 0.75rem 1.1rem;
+	border-radius: 20px;
 	background: #fff;
-	border-radius: 4px;
-	padding: 0.75rem;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	color: var(--wp--preset--color--accent-4);
+	font-size: 0.9rem;
+	line-height: 1.25;
+	box-shadow: 0 8px 24px rgba(97, 46, 118, 0.15);
 }
-.jvw-sponsors.wp-block-gallery .wp-block-image img {
-	height: 80px !important;
-	width: 100% !important;
-	object-fit: contain !important;
-	filter: grayscale(100%);
-	opacity: 0.85;
-	transition: filter 0.2s, opacity 0.2s;
+.jvw-price strong {
+	font-family: var(--wp--preset--font-family--oswald);
+	font-size: 1.9rem;
+	color: var(--wp--preset--color--accent-1);
+	vertical-align: middle;
+	margin-right: 0.35rem;
 }
-.jvw-sponsors.wp-block-gallery .wp-block-image:hover img {
-	filter: none;
-	opacity: 1;
+@media (max-width: 600px) {
+	.jvw-sticker { width: 112px; height: 112px; padding-top: 30px; font-size: 0.8rem; }
+	.jvw-sticker strong { font-size: 1.4rem; }
 }
 
-/* Gekleurde bouw-labels */
+/* ==========================================================================
+   In het kort: kerncijfers
+   ========================================================================== */
+
+.jvw-stats.is-layout-grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)) !important;
+}
+.jvw-stat-card { border-radius: 24px; padding: 1.5rem; }
+.jvw-stat-number {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--oswald);
+	font-size: clamp(2.3rem, 4vw, 2.75rem);
+	font-weight: 700;
+	line-height: 1;
+}
+.jvw-stat-label { margin: 0.4rem 0 0; font-weight: 600; }
+
+/* ==========================================================================
+   De week: kaarten per bouw
+   ========================================================================== */
+
+.jvw-bouwen.is-layout-grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)) !important;
+}
+.jvw-bouw-card {
+	border-radius: 18px;
+	padding: 0.85rem 1.1rem;
+	border: 2px solid;
+	display: grid;
+	grid-template-columns: auto 1fr;
+	column-gap: 0.6rem;
+	align-items: center;
+}
+.jvw-bouw-card::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: currentColor;
+}
+.jvw-bouw-card h3 { margin: 0; font-size: 1.2rem; color: var(--wp--preset--color--contrast); }
+.jvw-bouw-card p { grid-column: 1 / -1; margin: 0.15rem 0 0; font-size: 0.9rem; color: #4a4150; }
+.jvw-bouw-card--geel { background: #fff6cc; border-color: #f2c200; color: #f2c200; }
+.jvw-bouw-card--blauw { background: #e3eefb; border-color: #2f6fc0; color: #2f6fc0; }
+.jvw-bouw-card--rood { background: #fbe4e2; border-color: #c8372d; color: #c8372d; }
+.jvw-bouw-card--groen { background: #e2f3e4; border-color: #2e8b45; color: #2e8b45; }
+
+/* Gekleurde bouw-labels in lopende tekst (bijv. pagina Overnachting Groen) */
 .jvw-bouw {
 	display: inline-block;
 	min-width: 4.5em;
 	padding: 0.1em 0.6em;
 	margin-right: 0.4em;
-	border-radius: 3px;
+	border-radius: 999px;
 	color: #fff;
 	font-weight: 700;
 	text-align: center;
 }
-.jvw-bouw--geel { background: #e1b000; }
-.jvw-bouw--blauw { background: #2a76c9; }
-.jvw-bouw--rood { background: #d63c2f; }
-.jvw-bouw--groen { background: #23914f; }
+.jvw-bouw--geel { background: #8a6d00; }
+.jvw-bouw--blauw { background: #2a6bb8; }
+.jvw-bouw--rood { background: #c0392b; }
+.jvw-bouw--groen { background: #23804a; }
 
-/* Homepage-secties sluiten naadloos op elkaar aan (geen witte stroken) */
-.wp-block-post-content > .jvw-section,
-.wp-block-post-content > .jvw-section + * {
-	margin-block-start: 0 !important;
+/* ==========================================================================
+   Uitklapblokken (vragen en informatie)
+   ========================================================================== */
+
+.wp-block-details.jvw-fold {
+	background: #fff;
+	border: 0;
+	border-radius: 24px;
+	padding: 1.15rem 1.5rem;
 }
-.wp-site-blocks > main + footer,
-.wp-site-blocks > * + .wp-block-template-part:last-child { margin-block-start: 0; }
+.jvw-panel .wp-block-details.jvw-fold { background: var(--wp--preset--color--accent-3); }
+.wp-block-details.jvw-fold summary {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	list-style: none;
+	cursor: pointer;
+	font-weight: 700;
+	font-size: 1.05rem;
+	color: var(--wp--preset--color--contrast);
+}
+.wp-block-details.jvw-fold summary::-webkit-details-marker { display: none; }
+.wp-block-details.jvw-fold summary::after {
+	content: "+";
+	flex: none;
+	color: var(--wp--preset--color--accent-1);
+	font-size: 1.6rem;
+	line-height: 1;
+	transition: transform 0.2s;
+}
+.wp-block-details.jvw-fold[open] summary::after { transform: rotate(45deg); }
+.wp-block-details.jvw-fold[open] summary { margin-bottom: 0.6rem; }
+.wp-block-details.jvw-fold > :not(summary) { color: var(--wp--preset--color--accent-4); }
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-details.jvw-fold summary::after { transition: none; }
+}
 
+/* ==========================================================================
+   Vrijwilligers
+   ========================================================================== */
+
+.jvw-volunteer-card {
+	border-radius: 40px;
+	padding: clamp(2rem, 5vw, 3rem);
+}
+.jvw-volunteer-card h2 { margin-top: 0; }
+
+/* ==========================================================================
+   Bestuur
+   ========================================================================== */
+
+.jvw-bestuur .wp-block-image img {
+	border-radius: 50%;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border: 6px solid var(--wp--preset--color--accent-5);
+}
+
+/* ==========================================================================
+   Sponsoren: logo's op lichtpaarse tegels
+   ========================================================================== */
+
+.jvw-sponsors.wp-block-gallery .wp-block-image {
+	background: var(--wp--preset--color--accent-3);
+	border-radius: 20px;
+	padding: 0.9rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.jvw-sponsors.wp-block-gallery .wp-block-image img {
+	height: 72px !important;
+	width: 100% !important;
+	object-fit: contain !important;
+}
 /* Laatste sponsorlogo niet uitrekken over de hele rij */
 .jvw-sponsors.wp-block-gallery.has-nested-images figure.wp-block-image {
 	flex-grow: 0;
 }
 
-/* Volg ons: foto's even groot, afgerond, licht oplichten bij hover */
+/* ==========================================================================
+   Volg ons
+   ========================================================================== */
+
 .jvw-social-fotos .wp-block-image { margin: 0; }
 .jvw-social-fotos .wp-block-image img {
 	width: 100%;
 	aspect-ratio: 4 / 3;
 	object-fit: cover;
-	border-radius: 6px;
-	border: 4px solid var(--wp--preset--color--accent-1);
-	transition: transform 0.2s, border-color 0.2s;
+	border-radius: 24px;
+	transition: transform 0.2s;
 }
 .jvw-social-fotos .wp-block-image a:hover img,
 .jvw-social-fotos .wp-block-image a:focus-visible img {
-	transform: translateY(-3px);
-	border-color: var(--wp--preset--color--accent-6);
+	transform: translateY(-4px);
 }
 @media (prefers-reduced-motion: reduce) {
 	.jvw-social-fotos .wp-block-image img { transition: none; }
 }
 
-/* Kerncijfers: kolommen verdelen over de volle breedte */
-.jvw-stats.is-layout-grid {
-	grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)) !important;
-	text-align: center;
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.jvw-footer {
+	padding: clamp(3rem, 7vw, 4.5rem) 1.25rem 2.5rem;
 }
+.jvw-footer-title {
+	margin: 0 0 0.75rem;
+	font-family: var(--wp--preset--font-family--oswald);
+	font-weight: 700;
+	font-size: clamp(2rem, 4vw, 2.6rem);
+	line-height: 1.1;
+}
+.jvw-footer h2 { margin: 0 0 0.5rem; }
+
+/* ==========================================================================
+   Pagina Inschrijven
+   ========================================================================== */
+
+.jvw-card {
+	border-radius: 32px;
+	padding: clamp(1.75rem, 4vw, 2.5rem);
+}
+.jvw-card h2 { margin-top: 0; }
+.jvw-notice {
+	border-radius: 16px;
+	padding: 1rem 1.25rem;
+	background: #fff6cc;
+	color: var(--wp--preset--color--contrast);
+}
+.jvw-steps.is-layout-grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)) !important;
+}
+.jvw-step { border-radius: 24px; padding: 1.5rem; }
+.jvw-step-number {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--oswald);
+	font-weight: 700;
+	font-size: 2.2rem;
+	line-height: 1;
+}
+.jvw-step h3 { margin: 0.5rem 0 0.25rem; }
+.jvw-step p:last-child { margin-bottom: 0; color: var(--wp--preset--color--accent-4); }
+
+/* Credit maker website, onderaan de footer */
+.jvw-footer-credit {
+	margin-top: 2.5rem;
+	padding-top: 1rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.18);
+	font-size: 0.8rem;
+	color: var(--wp--preset--color--accent-5);
+	opacity: 0.85;
+}
+.jvw-footer-credit p { margin: 0; }
+.jvw-footer-credit a { color: inherit; }

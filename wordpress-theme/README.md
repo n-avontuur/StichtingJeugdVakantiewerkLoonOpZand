@@ -1,7 +1,9 @@
 # JVW Loon op Zand – WordPress-thema
 
 Child theme van **Twenty Twenty-Five** dat de oude statische site (jeugdvakantiewerkloonopzand.nl) nabouwt in WordPress:
-paarse huisstijl (#8e44ad / #612e76), lettertypes Oswald + Open Sans **lokaal gehost** (geen Google Fonts, dus geen AVG-probleem), vaste paarse header en een homepage op één pagina met menu-links naar de secties.
+paarse huisstijl (#8e44ad / #612e76) met zonnegeel, lettertypes Oswald + Open Sans **lokaal gehost** (geen Google Fonts, dus geen AVG-probleem), een zwevende witte menubalk en een homepage op één pagina met menu-links naar de secties.
+
+Vanaf versie 1.3.0 volgt het thema **ontwerp Zomerfeest** (concept A, gekozen door het bestuur): lichtpaarse achtergrond, witte panelen met ronde hoeken, ronde foto's, een gele datumsticker en gekleurde kaarten per bouw.
 
 Geen page builder, geen extra plugins nodig.
 
@@ -10,12 +12,12 @@ Geen page builder, geen extra plugins nodig.
 | Onderdeel | Wat het doet |
 |---|---|
 | `theme.json` | Kleuren, lettertypes, lettergroottes en knopstijl. De kleurkiezer is beperkt tot de huisstijlkleuren. |
-| `style.css` | Kleine aanvullingen: vaste header, uitklapblokken bij de vragen, ronde bestuursfoto's, raster voor sponsorlogo's, gekleurde labels per bouw. |
+| `style.css` | De vormgeving van ontwerp Zomerfeest: zwevende header met zonnetje, ronde panelen en foto's, datumsticker, kaarten per bouw, uitklapkaarten bij de vragen, tegels voor sponsorlogo's en de pagina Inschrijven. |
 | `functions.php` | Laadt de stijlen, voegt de patrooncategorie "Jeugdvakantiewerk" toe, zet de online patronenbibliotheek uit en **zorgt dat Redacteuren de homepage-secties niet kunnen ontgrendelen, verplaatsen of verwijderen en niet in de code-editor kunnen werken** (Beheerders kunnen dat wel). |
-| `parts/header.html`, `parts/footer.html` | Header met menu (links naar de homepage-secties en het Programmaboek), footer met contactgegevens, Facebook en een link naar de privacyverklaring. |
+| `parts/header.html`, `parts/footer.html` | Witte zwevende header met menu (links naar de homepage-secties en het Programmaboek) en de knop **Inschrijven**. Donkerpaarse footer "Tot deze zomer!" met adres, mail, Facebook, regels en privacyverklaring; de footer heeft het anker `#contact`. |
 | `templates/front-page.html` | Homepage: header → pagina-inhoud op volle breedte → footer (zonder paginatitel). |
 | `templates/coming-soon.html` | Tijdelijke pagina voor de coming soon-modus (zie hieronder). |
-| `patterns/` | Homepage-secties (openingsbeeld, In het kort, Vrijwilligers, Bestuur, Sponsoren, Vragen, Volg ons, Contact), het patroon "Complete homepage JVW" met alles bij elkaar, en startinhoud voor de pagina's Programmaboek, Overnachting Groen en Privacyverklaring. |
+| `patterns/` | Homepage-secties (openingsbeeld, In het kort, De week, Vrijwilligers, Bestuur, Vragen, Volg ons, Sponsoren, plus een losse Contact-sectie), het patroon "Complete homepage JVW" met alles bij elkaar, en startinhoud voor de pagina's Inschrijven, Programmaboek, Overnachting Groen en Privacyverklaring. |
 | `assets/images` | Geoptimaliseerde foto's van de oude site (2,7 MB in plaats van ±30 MB), bestuursfoto's en 37 sponsorlogo's. |
 | `assets/docs` | Regels & afspraken kaartverkoop (pdf) en privacyverklaring (pdf). |
 
@@ -28,12 +30,36 @@ Het fotoarchief van 2011–2014 en de programmaboekjes van 2017/2019 zitten er b
 3. Instellingen → Permalinks → kies **Berichtnaam** → Wijzigingen opslaan.
 4. Pagina's → **Nieuwe pagina**, titel **Home** → kies in het venster met patronen **"Complete homepage JVW"** (of via + → Patronen → Jeugdvakantiewerk). Publiceren.
 5. Maak deze pagina's aan met precies deze slug (paginapermalink), elk met het bijbehorende patroon:
+   - `inschrijven` → "Pagina Inschrijven" (kies rechts bij **Template**: "Pagina - volle breedte zonder titel")
    - `programmaboek` → "Pagina Programmaboek"
    - `overnachting-groen` → "Pagina Overnachting Groen"
    - `privacyverklaring` → "Pagina Privacyverklaring"
 6. Instellingen → Lezen → **"Je homepage toont"**: kies **Een statische pagina** → Homepagina: **Home** → Wijzigingen opslaan.
 7. Instellingen → Algemeen → **Sitetitel**: `Jeugdvakantiewerk` (wordt getoond in header en footer).
 8. Gebruikers: geef **Marcel** de rol **Beheerder** en de andere bestuursleden de rol **Redacteur** (zie "Rollen" hieronder).
+
+## Bijwerken naar 1.3.0 (ontwerp Zomerfeest)
+
+Een thema-update verandert **niet** automatisch wat al op je pagina's staat: patronen worden bij het invoegen gekopieerd, en een header of footer die je in de Site Editor hebt aangepast, blijft je eigen versie. Doe na het uploaden van de nieuwe zip daarom dit (als Beheerder):
+
+1. **Header en footer terugzetten:** Weergave → Editor → Patronen → Template-onderdelen → **Header** → ⋮ → **Reset**. Doe hetzelfde voor **Footer**. (Zie je geen Reset, dan was er niets aangepast.)
+2. **Homepage opnieuw opbouwen:** open de pagina **Home** → selecteer alles in de lijstweergave en verwijder het (of maak een nieuwe pagina) → + → Patronen → Jeugdvakantiewerk → **Complete homepage JVW** → Bijwerken. Neem eerst eigen teksten over die je wilt bewaren (data, vragen, bestuur).
+3. **Pagina Inschrijven aanmaken:** Pagina's → Nieuwe pagina, titel **Inschrijven**, slug `inschrijven`, patroon **Pagina Inschrijven**, template **Pagina - volle breedte zonder titel** → Publiceren. De knop "Inschrijven" in de header en de knoppen op de homepage verwijzen hiernaartoe.
+4. Controleer de homepage in een **privévenster** op computer en telefoon.
+
+### Wat er verandert
+
+- Het menu heeft nu **De week** (`/#week`) in plaats van Home en Sponsoren; het logo/de sitenaam linkt naar de homepage. Contact (`/#contact`) springt naar de footer.
+- De losse Contact-sectie staat niet meer op de homepage (de gegevens staan in de footer). Het patroon bestaat nog, met anker `#contactgegevens`.
+- Nieuwe sectie **De week**: kaarten voor Geel, Blauw, Rood en Groen, en uitklapblokken "Voor wie?", "Activiteiten" en "Toneel en thema" (die stonden eerst onder Vrijwilligers).
+- **In het kort** toont vier kerncijfers in plaats van zes.
+- De knop **Inschrijven kinderen** gaat naar `/inschrijven/` in plaats van naar het oude Airtable-formulier. Vrijwilligers melden zich voorlopig per mail aan vanaf die pagina.
+
+## Pagina Inschrijven
+
+Startpagina voor de inschrijving, met twee kaarten (ankers `#kinderen` en `#vrijwilligers`) en uitleg "Zo werkt het inschrijven" (formulier → betalen met iDEAL → bevestiging per mail). Zolang het formulier er nog niet is, staat er een melding dat de inschrijving nog niet geopend is.
+
+Later komt hier het echte formulier (Fluent Forms Pro + Mollie + Airtable, zodra het bestuur de kosten heeft goedgekeurd). Zet het formulier dan in de witte kaart "Kinderen inschrijven" in plaats van de gele melding.
 
 ## Rollen
 
@@ -76,6 +102,13 @@ Let op: het patroon neemt de adressen over op het moment dat je het invoegt. Ver
 
 De shortcode toont dezelfde sectie en gebruikt altijd de actuele adressen uit Instellingen → Algemeen. De tekst en foto's van de shortcode-versie zijn niet in Elementor aan te passen; wil je dat, bouw de sectie dan na met Elementor-widgets (Kop, Tekst, Knop, Afbeelding).
 
+## Maker van de website (1.3.1)
+
+- In het thema staat `Author: n.avontuur` (te zien onder Weergave → Thema's → Themadetails).
+- Onderaan de footer staat klein: "Website gemaakt door n.avontuur".
+- Een e-mailadres vul je in bij **Instellingen → Algemeen → E-mail maker website**. Dan wordt de naam klikbaar. Het adres staat niet leesbaar in de pagina: het staat versleuteld in de HTML en wordt pas bij een klik omgezet naar een mailto-link. Zo vinden spambots die pagina's scrapen het niet. Leeg laten = alleen de naam, zonder link.
+- Wie de footer in de Site-editor heeft aangepast, ziet de regel pas na *Reset* van de Footer (of door het blok Shortcode met `[jvw_maker]` zelf toe te voegen).
+
 ## Coming soon-modus (tijdelijk de site verbergen)
 
 Vanaf versie 1.1.0 kun je de site afschermen terwijl je er nog aan werkt.
@@ -93,16 +126,21 @@ Let op: controleer na het aanzetten in een **privévenster** (niet ingelogd) of 
 ## Inhoud om met het bestuur te controleren vóór livegang
 
 - Bestuurslijst (op de oude site stond "nog niet volledig up-to-date"; Marcel en Stephanie staan allebei als Voorzitter).
-- Kerncijfers (70 vrijwilligers, 21 sponsoren – maar er zijn 37 logo's).
-- Data van de week in het openingsbeeld (17–21 augustus 2026) en de prijs van een kaartje (€ 20).
+- Kerncijfers in In het kort (300+ kinderen, 70 vrijwilligers, 100+ activiteiten, 35+ jaar).
+- De gele sticker in het openingsbeeld zegt "Datum volgt snel" en de chip "Zomer 2027": vul de data van de week in zodra ze bekend zijn. Prijs van een kaartje: € 20.
 - Verwijderd: de Corona-vraag (2021), "kaartverkoop 16–31 mei 2020" (vervangen door een algemeen antwoord) en links naar formulieren uit 2018/2019/2020.
-- **Knop "Inschrijven kinderen"** verwijst naar het Airtable-formulier dat (uitgecommentarieerd) op de oude site stond. Controleer of dit het actuele formulier is. Op de oude site stonden *alle* inschrijfknoppen uit; vroeger is ook een kaartverkoop via `jvwloz.kooptickets.shop` gebruikt.
-- **"Meld je aan als vrijwilliger"** opent voorlopig een e-mail; wordt in fase 4 vervangen door een echt formulier.
+- **Knop "Inschrijven kinderen"** gaat naar de pagina Inschrijven. Het oude Airtable-formulier wordt niet meer gebruikt; het nieuwe formulier komt later op die pagina.
+- **"Meld je aan als vrijwilliger"** gaat naar de pagina Inschrijven, waar vrijwilligers zich voorlopig per mail aanmelden; komt later in een echt formulier.
 - In de footer staat alleen Facebook; voeg Instagram toe zodra het account bekend is (Weergave → Editor → Patronen → Template-onderdelen → Footer → klik op de social-icoontjes → + → Instagram). Vul het adres ook in bij Instellingen → Algemeen voor de sectie "Volg ons".
 - De privacyverklaring (pdf) komt van de oude site en moet herzien worden (er staat iets in over cookies/tracking; controleer wat de nieuwe site echt gebruikt).
 - Foto's van kinderen: ga na of de organisatie toestemming heeft voor de foto's die getoond worden.
 
 ## Getest
+
+- **Versie 1.3.0:** getest in een lokale WordPress (WordPress Playground, nieuwste WordPress met **Twenty Twenty-Five** als parent, PHP 8.3). Alle JVW-patronen, template-onderdelen en templates door de controle van de blokeditor gehaald: **0 ongeldige blokken**. Homepage en pagina Inschrijven bekeken op 1366 px, 1024 px (menu over twee regels) en mobiel 375 px (hamburgermenu opent in paars, geen horizontaal scrollen). Nog niet getest op de echte server (42analytics.nl).
+
+Eerdere versies:
+
 
 - Alle patronen, template-onderdelen en templates gevalideerd met `@wordpress/blocks` 17.2.0 / `@wordpress/block-library` 12.2.0 (dezelfde controle die de blokeditor doet): **0 ongeldige blokken**.
 - Weergegeven op WordPress 6.6 met Twenty Twenty-Four als tijdelijke parent (wordpress.org was niet bereikbaar vanuit de testomgeving), op desktop (1366 px) en mobiel (390 px). **Nog niet getest met Twenty Twenty-Five / op de echte server**: doe na stap 6 een visuele controle.
