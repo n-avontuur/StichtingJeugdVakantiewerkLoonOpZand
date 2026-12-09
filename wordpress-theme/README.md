@@ -57,7 +57,9 @@ Een thema-update verandert **niet** automatisch wat al op je pagina's staat: pat
 
 ## Pagina Inschrijven
 
-Twee kaarten met knoppen (naar `#formulier-kinderen` en `#formulier-vrijwilligers`), uitleg "Zo werkt het inschrijven" en daaronder de twee formulieren uit Fluent Forms: kinderen (alle kinderen in één keer) en vrijwilligers (daghulp of weekhulp). Zolang Fluent Forms of een formulier er niet is, staat er een melding dat de inschrijving nog niet geopend is. Zie `fluent-forms/README.md`.
+Twee kaarten met knoppen. Elke knop opent een **pop-up** (sinds 1.3.3) met eerst de uitleg en daaronder het formulier uit Fluent Forms: kinderen (alle kinderen in één keer, met "Zo werkt het inschrijven") en vrijwilligers (daghulp of weekhulp). De pop-ups openen ook rechtstreeks via `/inschrijven/#formulier-kinderen` en `/inschrijven/#formulier-vrijwilligers`; de knop "Inschrijven kinderen" in het openingsbeeld gebruikt dat. Sluiten met het kruisje, Esc, naast de pop-up klikken of de terugknop. De pop-up werkt ook zonder JavaScript (CSS `:target`); in de editor staan de pop-ups gewoon onder de pagina.
+
+**Bijwerken naar 1.3.3:** een bestaande pagina Inschrijven verandert niet vanzelf. Vervang de inhoud door het patroon **Pagina Inschrijven** (en eventueel Home door "Complete homepage JVW", voor de nieuwe link in het openingsbeeld). Zolang Fluent Forms of een formulier er niet is, staat er een melding dat de inschrijving nog niet geopend is. Zie `fluent-forms/README.md`.
 
 > **Uitleg voor het bestuur:** alle eigen functies van het thema (instellingen, shortcodes, formulieren, updates) staan in gewone taal in [`docs/uitleg-thema-voor-bestuur.md`](../docs/uitleg-thema-voor-bestuur.md).
 
@@ -122,9 +124,11 @@ Vul ze één keer in bij **Instellingen → Jeugdvakantiewerk** (alleen voor Beh
 | | `[jvw_jaar]` | 2027 |
 | Opbouwdag (leeg = zaterdag ervoor) | `[jvw_opbouwdag]` | zaterdag 28 augustus |
 | Inschrijving kinderen open vanaf | `[jvw_inschrijving_open]` | zaterdag 6 maart 2027 |
+| Inschrijving kinderen open tot en met (leeg = laatste dag van de week) | `[jvw_inschrijving_sluit]` | zondag 15 augustus 2027 |
 
 - De shortcodes kun je ook zelf in een tekst zetten, bijvoorbeeld "Een kaartje kost [jvw_prijs]."
 - Zonder datums staat er "volgt snel", en het jaar is het komende zomerseizoen.
+- **Inschrijving kinderen open en dicht (sinds 1.3.4):** het kinderformulier is open van *Inschrijving kinderen open vanaf* tot en met *Inschrijving kinderen open tot en met* (sinds 1.3.5; leeg = de *Laatste dag van de week*). Daarna staat er "De inschrijving voor … is gesloten" en weigert het thema ook inzendingen op de server. Form Scheduling in Fluent Forms werkt daarnaast nog steeds.
 
 ## Maker van de website (1.3.1)
 
@@ -161,6 +165,9 @@ Let op: controleer na het aanzetten in een **privévenster** (niet ingelogd) of 
 
 ## Getest
 
+- **Versie 1.3.5:** getest in WordPress Playground: sluitingsdatum voorbij (gesloten), sluitingsdatum vandaag (nog open), sluitingsdatum leeg (open tot en met de laatste dag van de week), sluitingsdatum vóór openingsdatum (rode waarschuwing op het instellingenscherm).
+- **Versie 1.3.4:** getest in WordPress Playground met de gratis Fluent Forms: kinderformulier vóór de openingsdatum (melding "opent op …"), open (formulier), na de laatste dag (melding "gesloten"), zonder datums (open); de status klopt bovenaan Instellingen → Jeugdvakantiewerk. Een volledig ingevuld formulier dat na de sluiting nog wordt verstuurd, krijgt "De inschrijving is gesloten." en wordt niet opgeslagen. Het vrijwilligersformulier blijft altijd open.
+- **Versie 1.3.3:** getest in WordPress Playground (nieuwste WordPress, Twenty Twenty-Five, PHP 8.3, gratis Fluent Forms met de geïmporteerde formulieren). Pop-ups openen via de knoppen en via een link met `#formulier-kinderen`; scrollen binnen de pop-up, sluitknop blijft zichtbaar, sluiten met Esc, bij een fout springt de pop-up naar het eerste foute veld, datumkiezer werkt, mobiel 375 px zonder horizontaal scrollen. Alle 14 JVW-patronen en de pagina: **0 ongeldige blokken**. Niet getest: betalen (Fluent Forms Pro + Mollie), en op de echte server.
 - **Versie 1.3.0:** getest in een lokale WordPress (WordPress Playground, nieuwste WordPress met **Twenty Twenty-Five** als parent, PHP 8.3). Alle JVW-patronen, template-onderdelen en templates door de controle van de blokeditor gehaald: **0 ongeldige blokken**. Homepage en pagina Inschrijven bekeken op 1366 px, 1024 px (menu over twee regels) en mobiel 375 px (hamburgermenu opent in paars, geen horizontaal scrollen). Nog niet getest op de echte server (42analytics.nl).
 
 Eerdere versies:

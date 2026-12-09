@@ -38,6 +38,25 @@ function jvw_vaste_paginas() {
  */
 function jvw_wijzigingen() {
 	return array(
+		'1.3.5' => array(
+			'tekst' => array(
+				'Nieuw in Instellingen → Jeugdvakantiewerk: "Inschrijving kinderen open tot en met". Na die datum sluit de inschrijving voor kinderen. Leeg laten = tot en met de laatste dag van de week.',
+			),
+			'reset' => array(),
+		),
+		'1.3.4' => array(
+			'tekst' => array(
+				'De inschrijving voor kinderen gaat nu vanzelf open én dicht: open vanaf "Inschrijving kinderen open vanaf", dicht na "Laatste dag van de week" (Instellingen → Jeugdvakantiewerk). Bovenaan dat scherm zie je of de inschrijving nu open is.',
+			),
+			'reset' => array(),
+		),
+		'1.3.3' => array(
+			'tekst' => array(
+				'Pagina Inschrijven: de knoppen "Kinderen inschrijven" en "Aanmelden als vrijwilliger" openen nu een pop-up, met eerst de uitleg en daaronder het formulier. Sluiten met het kruisje, Esc of door naast de pop-up te klikken.',
+				'Je bestaande pagina verandert niet vanzelf mee: vervang de inhoud van de pagina Inschrijven door het patroon "Pagina Inschrijven". Doe hetzelfde met Home als de knop "Inschrijven kinderen" in het openingsbeeld meteen de pop-up moet openen.',
+			),
+			'reset' => array(),
+		),
 		'1.3.2' => array(
 			'tekst' => array(
 				'Ontbrekende vaste pagina\'s worden na een update automatisch aangemaakt.',

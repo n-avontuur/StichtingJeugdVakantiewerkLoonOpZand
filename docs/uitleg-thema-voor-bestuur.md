@@ -38,7 +38,8 @@ Je hebt geen kennis van programmeren nodig. Stukken die alleen voor de technisch
 | de prijs per kind aanpassen | Instellingen → **Jeugdvakantiewerk** → Prijs per kind | Beheerder |
 | de data van de week invullen | Instellingen → **Jeugdvakantiewerk** → Eerste en Laatste dag | Beheerder |
 | bepalen vanaf wanneer ouders kunnen inschrijven | Instellingen → **Jeugdvakantiewerk** → Inschrijving kinderen open vanaf | Beheerder |
-| de inschrijving sluiten | Fluent Forms → formulier → Settings → **Form Scheduling**, of het formulier op *Unpublished* zetten | Beheerder |
+| de inschrijving voor kinderen openen en sluiten | gaat vanzelf: Instellingen → Jeugdvakantiewerk → *Inschrijving kinderen open vanaf* en *Inschrijving kinderen open tot en met* | Beheerder |
+| een formulier eerder sluiten | Fluent Forms → formulier → Settings → **Form Scheduling**, of het formulier op *Unpublished* zetten | Beheerder |
 | de tekst van de bevestigingsmail aanpassen | Fluent Forms → formulier → Settings → **Email Notifications** | Beheerder |
 | het Facebook- of Instagram-adres aanpassen | Instellingen → **Algemeen** → Facebook-pagina / Instagram-account | Beheerder |
 | de site tijdelijk verbergen voor bezoekers | Instellingen → **Lezen** → Coming soon-pagina | Beheerder |
@@ -136,6 +137,7 @@ Wil je in een eigen tekst de prijs of de datum noemen, typ dan de shortcode in p
 | `[jvw_week leeg="nog niet bekend"]` | zoals `[jvw_week]`, maar zonder datum "nog niet bekend" in plaats van "volgt snel" | Eerste en laatste dag |
 | `[jvw_opbouwdag]` | zaterdag 28 augustus | Opbouwdag |
 | `[jvw_inschrijving_open]` | zaterdag 6 maart 2027 | Inschrijving open vanaf |
+| `[jvw_inschrijving_sluit]` | zondag 15 augustus 2027 | Inschrijving kinderen open tot en met (leeg = laatste dag van de week) |
 | `[jvw_sticker]` | de tekst van de gele sticker (alleen bedoeld voor het openingsbeeld) | Eerste en laatste dag |
 
 **Voorbeelden:**
@@ -186,19 +188,40 @@ Daarnaast:
 - `wacht_op_opening="1"` betekent dat het formulier pas verschijnt vanaf de datum bij **Inschrijving kinderen open vanaf**. Daarvoor staat er "De inschrijving opent op …".
 - Het vrijwilligersformulier heeft dit niet, dus dat staat altijd open.
 
+### De formulieren openen als pop-up (sinds 1.3.3)
+
+De knoppen **Kinderen inschrijven** en **Aanmelden als vrijwilliger** openen een pop-up. Daarin staat eerst de uitleg (bij kinderen de drie stappen, bij vrijwilligers daghulp en weekhulp) en als je naar beneden scrolt het formulier.
+
+- **Openen vanaf een andere pagina:** link naar `/inschrijven/#formulier-kinderen` of `/inschrijven/#formulier-vrijwilligers`. De knop in het openingsbeeld van de homepage doet dit al.
+- **Sluiten:** met het kruisje rechtsboven, met Esc, door naast de pop-up te klikken of met de terugknop van de browser.
+- **Tekst aanpassen:** open de pagina Inschrijven in de editor. Daar staan de twee pop-ups gewoon onder de rest van de pagina, met een stippellijn eromheen. Op de site zelf zie je ze pas als je op de knop klikt.
+- Het sluitkruisje is een blok "Aangepaste HTML". Laat dat staan: zonder dat blok kunnen bezoekers de pop-up alleen nog met Esc of naast de pop-up klikken sluiten.
+
 ### Wanneer verschijnt welk bericht?
 
 | Situatie | Wat de bezoeker ziet |
 |---|---|
 | De openingsdatum is nog niet bereikt (alleen bij het kinderformulier) | "De inschrijving opent op zaterdag 6 maart 2027. Kom dan terug om je kinderen in te schrijven." |
+| De sluitingsdatum is voorbij (alleen bij het kinderformulier) | "De inschrijving voor 2027 is gesloten. Bedankt voor alle inschrijvingen! …" |
 | Fluent Forms staat uit, of het formulier bestaat niet of is niet gepubliceerd | "De inschrijving is nog niet geopend. We maken de datum ruim van tevoren bekend…" |
 | Alles in orde | het formulier |
 
 ### Openen en sluiten
 
-- **Openen op een datum:** gebruik Instellingen → Jeugdvakantiewerk → *Inschrijving kinderen open vanaf*.
-- **Sluiten op een datum:** Fluent Forms → formulier → Settings → **Form Scheduling** → einddatum.
+Het kinderformulier opent en sluit **vanzelf** (sinds 1.3.4), op basis van Instellingen → Jeugdvakantiewerk:
+
+- **Open** vanaf *Inschrijving kinderen open vanaf* (leeg = meteen open).
+- **Dicht** na *Inschrijving kinderen open tot en met* (sinds 1.3.5). Op die dag zelf kan het nog. Leeg laten = tot en met de *Laatste dag van de week*; is die ook leeg, dan sluit het niet vanzelf.
+- Ligt de sluitingsdatum vóór de openingsdatum, dan staat er een rode waarschuwing op het instellingenscherm.
+- Bovenaan het instellingenscherm staat of de inschrijving nu open is, en tot wanneer.
+- Ook op de server: wie de pagina nog open had staan en na de sluiting verstuurt, krijgt "De inschrijving is gesloten." en de inschrijving wordt niet opgeslagen.
+- **Volgend jaar weer open:** vul de nieuwe data van de week, de nieuwe openingsdatum en (als je die gebruikt) de nieuwe sluitingsdatum in.
+
+Daarnaast werkt het nog steeds via Fluent Forms, bijvoorbeeld om eerder te sluiten als de week vol is:
+
+- **Sluiten op een andere datum:** Fluent Forms → formulier → Settings → **Form Scheduling** → einddatum.
 - **Meteen sluiten:** zet het formulier in Fluent Forms op *Unpublished*.
+- Het vrijwilligersformulier opent en sluit niet vanzelf; gebruik daarvoor Fluent Forms.
 
 ### Wat het thema nog meer doet met de formulieren
 

@@ -28,7 +28,7 @@ $img = get_stylesheet_directory_uri() . '/assets/images/hero.jpg';
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button {"backgroundColor":"accent-6","textColor":"contrast"} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-contrast-color has-accent-6-background-color has-text-color has-background wp-element-button" href="/inschrijven/">Inschrijven kinderen</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link has-contrast-color has-accent-6-background-color has-text-color has-background wp-element-button" href="/inschrijven/#formulier-kinderen">Inschrijven kinderen</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"textColor":"accent-2","className":"is-style-outline"} -->

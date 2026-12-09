@@ -7,8 +7,11 @@
  * Is Fluent Forms niet actief of bestaat het formulier (nog) niet, dan
  * staat er een nette melding dat de inschrijving nog niet open is.
  *
- * Openen en sluiten: Fluent Forms → formulier → Settings → "Form Scheduling"
- * (start- en einddatum) of het formulier op "Unpublished" zetten.
+ * Openen en sluiten (kinderen, wacht_op_opening="1"): vanzelf via Instellingen →
+ * Jeugdvakantiewerk, van "Inschrijving kinderen open vanaf" tot en met
+ * "Inschrijving kinderen open tot en met" (leeg = de laatste dag van de week). Daarnaast kan het nog steeds per formulier in
+ * Fluent Forms → Settings → "Form Scheduling", of door het formulier op
+ * "Unpublished" te zetten.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -29,15 +32,28 @@ add_shortcode( 'jvw_formulier', function ( $atts ) {
 
 	$melding = '<p class="jvw-notice">' . esc_html( $atts['gesloten'] ) . '</p>';
 
-	// Instellingen → Jeugdvakantiewerk → "Inschrijving kinderen open vanaf".
-	if ( $atts['wacht_op_opening'] && function_exists( 'jvw_inschrijving_is_open' ) && ! jvw_inschrijving_is_open() ) {
-		return '<p class="jvw-notice"><strong>' . esc_html(
-			sprintf(
-				/* translators: %s: datum, bijv. zaterdag 6 maart 2027 */
-				__( 'De inschrijving opent op %s.', 'jvw-loonopzand' ),
-				jvw_datum( jvw_instelling_datum( 'jvw_inschrijving_open' ) )
-			)
-		) . '</strong> ' . esc_html__( 'Kom dan terug om je kinderen in te schrijven.', 'jvw-loonopzand' ) . '</p>';
+	// Instellingen → Jeugdvakantiewerk: open vanaf "Inschrijving kinderen open vanaf",
+	// dicht na "Inschrijving kinderen open tot en met" of anders na de laatste dag van de week.
+	if ( $atts['wacht_op_opening'] && function_exists( 'jvw_inschrijving_status' ) ) {
+		$status = jvw_inschrijving_status();
+		if ( 'nog_niet' === $status ) {
+			return '<p class="jvw-notice"><strong>' . esc_html(
+				sprintf(
+					/* translators: %s: datum, bijv. zaterdag 6 maart 2027 */
+					__( 'De inschrijving opent op %s.', 'jvw-loonopzand' ),
+					jvw_datum( jvw_instelling_datum( 'jvw_inschrijving_open' ) )
+				)
+			) . '</strong> ' . esc_html__( 'Kom dan terug om je kinderen in te schrijven.', 'jvw-loonopzand' ) . '</p>';
+		}
+		if ( 'gesloten' === $status ) {
+			return '<p class="jvw-notice"><strong>' . esc_html(
+				sprintf(
+					/* translators: %s: jaar, bijv. 2027 */
+					__( 'De inschrijving voor %s is gesloten.', 'jvw-loonopzand' ),
+					jvw_jaar()
+				)
+			) . '</strong> ' . esc_html__( 'Bedankt voor alle inschrijvingen! De datum voor volgend jaar maken we ruim van tevoren bekend op deze pagina en op Facebook.', 'jvw-loonopzand' ) . '</p>';
+		}
 	}
 
 	if ( ! shortcode_exists( 'fluentform' ) ) {
@@ -62,6 +78,98 @@ add_shortcode( 'jvw_formulier', function ( $atts ) {
 } );
 
 /*
+ * Ook op de server: buiten de inschrijfperiode neemt het formulier
+ * "Inschrijven kinderen" geen inschrijvingen aan, ook niet als iemand de
+ * pagina nog open had staan of het formulier ergens anders is geplaatst.
+ */
+add_filter( 'fluentform/validation_errors', function ( $errors, $form_data, $form ) {
+	if ( ! function_exists( 'jvw_inschrijving_status' ) || ! is_object( $form ) || 'Inschrijven kinderen' !== $form->title ) {
+		return $errors;
+	}
+	$status = jvw_inschrijving_status();
+	if ( 'nog_niet' === $status ) {
+		$errors['jvw_periode'] = array( sprintf(
+			/* translators: %s: datum */
+			__( 'De inschrijving is nog niet geopend. Ze opent op %s.', 'jvw-loonopzand' ),
+			jvw_datum( jvw_instelling_datum( 'jvw_inschrijving_open' ) )
+		) );
+	} elseif ( 'gesloten' === $status ) {
+		$errors['jvw_periode'] = array( __( 'De inschrijving is gesloten.', 'jvw-loonopzand' ) );
+	}
+	return $errors;
+}, 10, 3 );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Pop-ups op de pagina Inschrijven (sinds 1.3.3)
+ * ---------------------------------------------------------------------------
+ * Openen en sluiten gaat met gewone links (#formulier-kinderen openen,
+ * #kinderen sluiten) en CSS (:target) in style.css, dus ook zonder JavaScript.
+ * Dit script voegt alleen toe: sluiten met Esc of door naast de pop-up te
+ * klikken, en de pop-up als dialoogvenster aanmelden bij schermlezers.
+ */
+add_filter( 'body_class', function ( $classes ) {
+	$classes[] = 'jvw-site'; // Alleen op de site, niet in de editor: zie style.css.
+	return $classes;
+} );
+
+add_action( 'wp_enqueue_scripts', function () {
+	wp_register_script( 'jvw-popup', false, array(), wp_get_theme()->get( 'Version' ), true );
+	wp_enqueue_script( 'jvw-popup' );
+	wp_add_inline_script( 'jvw-popup', <<<'JS'
+(function () {
+	function open() { return document.querySelector('.jvw-popup:target'); }
+	function sluit(p) {
+		var knop = p && p.querySelector('.jvw-popup-sluiten');
+		if (knop) { knop.click(); }
+	}
+	function klaarzetten() {
+		var p = open();
+		if (!p) { return; }
+		var kop = p.querySelector('h2');
+		p.setAttribute('role', 'dialog');
+		p.setAttribute('aria-modal', 'true');
+		if (kop) {
+			if (!kop.id) { kop.id = p.id + '-titel'; }
+			p.setAttribute('aria-labelledby', kop.id);
+		}
+		p.setAttribute('tabindex', '-1');
+		p.scrollTop = 0;
+		p.focus({ preventScroll: true });
+	}
+	document.addEventListener('keydown', function (e) {
+		if (e.key !== 'Escape' || document.querySelector('.flatpickr-calendar.open')) { return; }
+		sluit(open());
+	});
+	document.addEventListener('click', function (e) {
+		var p = open();
+		if (p && e.target === p) { sluit(p); }
+		// Fluent Forms scrolt bij een fout de pagina, niet de pop-up: zelf naar het eerste foute veld.
+		if (p && e.target.closest && e.target.closest('.ff-btn-submit')) {
+			setTimeout(function () {
+				var fout = p.querySelector('.ff-el-is-error');
+				if (!fout) { return; }
+				var r = fout.getBoundingClientRect();
+				if (r.top < 60 || r.bottom > window.innerHeight) {
+					fout.scrollIntoView({ block: 'center' });
+				}
+				var veld = fout.querySelector('input, select, textarea');
+				if (veld) { veld.focus({ preventScroll: true }); }
+			}, 400);
+		}
+	});
+	window.addEventListener('hashchange', klaarzetten);
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', klaarzetten);
+	} else {
+		klaarzetten();
+	}
+})();
+JS
+	);
+} );
+
+/*
  * Voettekst van de mails van Fluent Forms: de naam van de stichting in plaats
  * van "Powered by FluentForm".
  */
@@ -83,7 +191,7 @@ function jvw_vul_waarden( $tekst ) {
 	if ( ! is_string( $tekst ) || false === strpos( $tekst, '[jvw_' ) ) {
 		return $tekst;
 	}
-	$tags  = array( 'jvw_prijs', 'jvw_jaar', 'jvw_week', 'jvw_opbouwdag', 'jvw_inschrijving_open' );
+	$tags  = array( 'jvw_prijs', 'jvw_jaar', 'jvw_week', 'jvw_opbouwdag', 'jvw_inschrijving_open', 'jvw_inschrijving_sluit' );
 	$regex = get_shortcode_regex( $tags );
 	return preg_replace_callback( "/$regex/", 'do_shortcode_tag', $tekst );
 }

@@ -12,6 +12,7 @@
  *   [jvw_week kort="1"]      30 aug – 3 sep
  *   [jvw_opbouwdag]          zaterdag 28 augustus
  *   [jvw_inschrijving_open]  zaterdag 6 maart 2027
+ *   [jvw_inschrijving_sluit] zondag 15 augustus 2027 (sinds 1.3.5)
  *   [jvw_sticker]            de gele sticker in het openingsbeeld
  *
  * Het scherm staat in wp-admin en is alleen te openen door Beheerders
@@ -31,9 +32,10 @@ function jvw_instelling_velden() {
 	return array(
 		'jvw_prijs'             => array( __( 'Prijs per kind', 'jvw-loonopzand' ), 'prijs', __( 'In euro, voor de hele week.', 'jvw-loonopzand' ), '[jvw_prijs]' ),
 		'jvw_week_begin'        => array( __( 'Eerste dag van de week', 'jvw-loonopzand' ), 'datum', __( 'Leeg laten zolang de datum niet bekend is: dan staat er "Datum volgt snel".', 'jvw-loonopzand' ), '[jvw_week] · [jvw_jaar]' ),
-		'jvw_week_eind'         => array( __( 'Laatste dag van de week', 'jvw-loonopzand' ), 'datum', '', '[jvw_week kort="1"]' ),
+		'jvw_week_eind'         => array( __( 'Laatste dag van de week', 'jvw-loonopzand' ), 'datum', __( 'Is er geen sluitingsdatum ingevuld, dan sluit de inschrijving voor kinderen na deze dag.', 'jvw-loonopzand' ), '[jvw_week kort="1"]' ),
 		'jvw_opbouwdag'         => array( __( 'Opbouwdag', 'jvw-loonopzand' ), 'datum', __( 'Leeg laten = de zaterdag vóór de eerste dag.', 'jvw-loonopzand' ), '[jvw_opbouwdag]' ),
 		'jvw_inschrijving_open' => array( __( 'Inschrijving kinderen open vanaf', 'jvw-loonopzand' ), 'datum', __( 'Vóór deze datum staat er bij het inschrijfformulier voor kinderen "De inschrijving opent op …". Leeg laten = meteen open. Het formulier voor vrijwilligers is altijd open.', 'jvw-loonopzand' ), '[jvw_inschrijving_open]' ),
+		'jvw_inschrijving_sluit' => array( __( 'Inschrijving kinderen open tot en met', 'jvw-loonopzand' ), 'datum', __( 'Na deze datum staat er bij het inschrijfformulier voor kinderen "De inschrijving is gesloten" en worden inschrijvingen geweigerd. Op deze dag zelf kan het nog. Leeg laten = tot en met de laatste dag van de week.', 'jvw-loonopzand' ), '[jvw_inschrijving_sluit]' ),
 	);
 }
 
@@ -124,10 +126,42 @@ function jvw_week_tekst( $kort = false ) {
 	return jvw_datum( $begin, array( 'jaar' => substr( $begin, 0, 4 ) !== substr( $eind, 0, 4 ) ) ) . ' t/m ' . jvw_datum( $eind );
 }
 
-/** Is de inschrijving voor kinderen al open? */
+/**
+ * Laatste dag waarop kinderen ingeschreven kunnen worden (Y-m-d), of '' als
+ * de inschrijving niet vanzelf sluit: "Inschrijving kinderen open tot en met",
+ * anders de laatste dag van de week (sinds 1.3.5).
+ */
+function jvw_inschrijving_sluit_datum() {
+	$sluit = jvw_instelling_datum( 'jvw_inschrijving_sluit' );
+	return $sluit ? $sluit : jvw_instelling_datum( 'jvw_week_eind' );
+}
+
+/**
+ * Status van de inschrijving voor kinderen (sinds 1.3.4):
+ *   'nog_niet'  vóór "Inschrijving kinderen open vanaf"
+ *   'open'      vanaf die datum tot en met de sluitingsdatum
+ *   'gesloten'  na de sluitingsdatum (zie jvw_inschrijving_sluit_datum)
+ * Een lege datum telt niet mee: zonder openingsdatum is het meteen open,
+ * zonder sluitingsdatum en laatste dag sluit het niet vanzelf.
+ * Datums in de tijdzone van de site.
+ */
+function jvw_inschrijving_status() {
+	$vandaag = wp_date( 'Y-m-d' );
+	$open    = jvw_instelling_datum( 'jvw_inschrijving_open' );
+	$eind    = jvw_inschrijving_sluit_datum();
+
+	if ( $eind && $vandaag > $eind ) {
+		return 'gesloten';
+	}
+	if ( $open && $vandaag < $open ) {
+		return 'nog_niet';
+	}
+	return 'open';
+}
+
+/** Is de inschrijving voor kinderen nu open? */
 function jvw_inschrijving_is_open() {
-	$open = jvw_instelling_datum( 'jvw_inschrijving_open' );
-	return ! $open || wp_date( 'Y-m-d' ) >= $open;
+	return 'open' === jvw_inschrijving_status();
 }
 
 /*
@@ -156,6 +190,10 @@ add_shortcode( 'jvw_opbouwdag', function () {
 
 add_shortcode( 'jvw_inschrijving_open', function () {
 	return esc_html( jvw_datum( jvw_instelling_datum( 'jvw_inschrijving_open' ) ) );
+} );
+
+add_shortcode( 'jvw_inschrijving_sluit', function () {
+	return esc_html( jvw_datum( jvw_inschrijving_sluit_datum() ) );
 } );
 
 // De gele sticker in het openingsbeeld: "30 aug / t/m 3 sep" of "Datum / volgt snel".
@@ -233,6 +271,24 @@ add_action( 'admin_menu', function () {
 				<p><?php esc_html_e( 'Vul hier de prijs en de data van de week in. Ze verschijnen dan overal op de website, in de inschrijfformulieren en in de bevestigingsmails.', 'jvw-loonopzand' ); ?></p>
 				<p><strong><?php esc_html_e( 'Nu op de site:', 'jvw-loonopzand' ); ?></strong>
 					<?php echo esc_html( jvw_prijs() . ' ' . __( 'per kind', 'jvw-loonopzand' ) . ' · ' . ( $week ? $week : __( 'datum volgt snel', 'jvw-loonopzand' ) ) ); ?>
+				</p>
+				<p><strong><?php esc_html_e( 'Inschrijving kinderen nu:', 'jvw-loonopzand' ); ?></strong>
+					<?php
+					$status = jvw_inschrijving_status();
+					if ( 'nog_niet' === $status ) {
+						echo esc_html( sprintf( __( 'nog niet open, opent op %s', 'jvw-loonopzand' ), jvw_datum( jvw_instelling_datum( 'jvw_inschrijving_open' ) ) ) );
+					} elseif ( 'gesloten' === $status ) {
+						esc_html_e( 'gesloten (de sluitingsdatum is voorbij). Vul de nieuwe data in om weer te openen.', 'jvw-loonopzand' );
+					} else {
+						$eind = jvw_inschrijving_sluit_datum();
+						echo esc_html( $eind ? sprintf( __( 'open, tot en met %s', 'jvw-loonopzand' ), jvw_datum( $eind ) ) : __( 'open', 'jvw-loonopzand' ) );
+					}
+					$open_dt  = jvw_instelling_datum( 'jvw_inschrijving_open' );
+					$sluit_dt = jvw_instelling_datum( 'jvw_inschrijving_sluit' );
+					if ( $open_dt && $sluit_dt && $sluit_dt < $open_dt ) {
+						echo '<br><span style="color:#b32d2e">' . esc_html__( 'Let op: de sluitingsdatum ligt vóór de openingsdatum, dus de inschrijving gaat niet open.', 'jvw-loonopzand' ) . '</span>';
+					}
+					?>
 				</p>
 				<form action="options.php" method="post">
 					<?php

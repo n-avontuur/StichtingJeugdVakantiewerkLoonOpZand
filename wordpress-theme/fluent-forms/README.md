@@ -16,7 +16,7 @@ De velden uit Airtable staan in [../../docs/inschrijfformulieren-airtable.md](..
 2. Ga naar Fluent Forms → Tools → **Import Forms**, kies `jvw-formulieren.json` en laat "Apply default style" uit (de huisstijl zit in het thema).
 3. Zet de pagina **Inschrijven** op het patroon **Pagina Inschrijven** (vanaf thema 1.3.2). Daar staan twee knoppen die naar de formulieren springen. De formulieren worden gevonden op titel, via `[jvw_formulier titel="Inschrijven kinderen"]` en `[jvw_formulier titel="Aanmelden vrijwilligers"]`, dus het formuliernummer maakt niet uit. Hernoem de formulieren daarom niet.
 4. Zolang Fluent Forms niet actief is of een formulier niet bestaat of niet gepubliceerd is, staat er de melding "De inschrijving is nog niet geopend".
-5. **Openen en sluiten:** per formulier via Settings → **Form Scheduling** (start- en einddatum), of zet het formulier op Unpublished.
+5. **Openen en sluiten:** het kinderformulier gaat vanzelf open en dicht via Instellingen → Jeugdvakantiewerk (*Inschrijving kinderen open vanaf* t/m *Inschrijving kinderen open tot en met*, leeg = de laatste dag van de week; sinds thema 1.3.4/1.3.5). Het thema weigert buiten die periode ook inzendingen op de server. Daarnaast kan het per formulier via Settings → **Form Scheduling** (start- en einddatum), of zet het formulier op Unpublished.
 
 ## Prijs en data
 
