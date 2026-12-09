@@ -57,9 +57,9 @@ Een thema-update verandert **niet** automatisch wat al op je pagina's staat: pat
 
 ## Pagina Inschrijven
 
-Startpagina voor de inschrijving, met twee kaarten (ankers `#kinderen` en `#vrijwilligers`) en uitleg "Zo werkt het inschrijven" (formulier → betalen met iDEAL → bevestiging per mail). Zolang het formulier er nog niet is, staat er een melding dat de inschrijving nog niet geopend is.
+Twee kaarten met knoppen (naar `#formulier-kinderen` en `#formulier-vrijwilligers`), uitleg "Zo werkt het inschrijven" en daaronder de twee formulieren uit Fluent Forms: kinderen (alle kinderen in één keer) en vrijwilligers (daghulp of weekhulp). Zolang Fluent Forms of een formulier er niet is, staat er een melding dat de inschrijving nog niet geopend is. Zie `fluent-forms/README.md`.
 
-Later komt hier het echte formulier (Fluent Forms Pro + Mollie + Airtable, zodra het bestuur de kosten heeft goedgekeurd). Zet het formulier dan in de witte kaart "Kinderen inschrijven" in plaats van de gele melding.
+> **Uitleg voor het bestuur:** alle eigen functies van het thema (instellingen, shortcodes, formulieren, updates) staan in gewone taal in [`docs/uitleg-thema-voor-bestuur.md`](../docs/uitleg-thema-voor-bestuur.md).
 
 ## Rollen
 
