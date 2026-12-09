@@ -32,7 +32,7 @@ $docs = get_stylesheet_directory_uri() . '/assets/docs/';
 <!-- wp:details {"className":"jvw-fold"} -->
 <details class="wp-block-details jvw-fold"><summary>Hoe duur is een kaartje?</summary>
 <!-- wp:paragraph -->
-<p>Een kaartje kost € 20 per kind, ook als u meerdere kinderen aanmeldt.</p>
+<p>Een kaartje kost [jvw_prijs] per kind, ook als u meerdere kinderen aanmeldt.</p>
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->

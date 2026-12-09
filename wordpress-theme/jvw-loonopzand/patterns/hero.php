@@ -14,7 +14,7 @@ $img = get_stylesheet_directory_uri() . '/assets/images/hero.jpg';
 <!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center">
 <!-- wp:paragraph {"className":"jvw-chip"} -->
-<p class="jvw-chip">Zomer 2027 · Loon op Zand</p>
+<p class="jvw-chip">Zomer [jvw_jaar] · Loon op Zand</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"jvw-hero-title"} -->
@@ -48,11 +48,11 @@ $img = get_stylesheet_directory_uri() . '/assets/images/hero.jpg';
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"jvw-sticker"} -->
-<p class="jvw-sticker"><strong>Datum</strong>volgt snel</p>
+<p class="jvw-sticker">[jvw_sticker]</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"jvw-price"} -->
-<p class="jvw-price"><strong>€ 20</strong>per kind, hele week</p>
+<p class="jvw-price"><strong>[jvw_prijs]</strong>per kind, hele week</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

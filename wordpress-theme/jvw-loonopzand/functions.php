@@ -22,6 +22,15 @@ add_action( 'wp_enqueue_scripts', function () {
 	);
 } );
 
+// Onderhoud na updates: ontbrekende pagina's aanmaken + melding in het dashboard.
+require_once __DIR__ . '/inc/onderhoud.php';
+
+// Prijs en data van de week (Instellingen → Jeugdvakantiewerk) + shortcodes [jvw_prijs], [jvw_week] enz.
+require_once __DIR__ . '/inc/instellingen.php';
+
+// Formulieren (Fluent Forms) op de pagina Inschrijven: [jvw_formulier titel="..."].
+require_once __DIR__ . '/inc/formulieren.php';
+
 add_action( 'after_setup_theme', function () {
 	add_editor_style( 'style.css' );
 

@@ -5,7 +5,7 @@
  * Categories: jvw, featured
  * Post Types: page
  * Block Types: core/post-content
- * Description: Startinhoud voor de pagina 'inschrijven': kaarten voor kinderen en vrijwilligers en uitleg hoe inschrijven en betalen straks werkt. Het echte formulier komt later in de witte kaart.
+ * Description: Pagina 'inschrijven': twee kaarten met knoppen, uitleg in drie stappen en de formulieren voor kinderen (alle kinderen in één keer) en vrijwilligers (daghulp of weekhulp). De formulieren komen uit Fluent Forms; zolang die er niet zijn, staat er een melding.
  */
 $docs = get_stylesheet_directory_uri() . '/assets/docs/';
 $fb   = function_exists( 'jvw_social_url' ) ? jvw_social_url( 'facebook' ) : 'https://www.facebook.com/jeugdvakantiewerkloonopzand/';
@@ -15,7 +15,7 @@ $fb   = function_exists( 'jvw_social_url' ) ? jvw_social_url( 'facebook' ) : 'ht
 <!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
 <!-- wp:paragraph {"className":"jvw-chip"} -->
-<p class="jvw-chip">Inschrijven · Zomer 2027</p>
+<p class="jvw-chip">Inschrijven · Zomer [jvw_jaar]</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"jvw-hero-title"} -->
@@ -39,17 +39,17 @@ $fb   = function_exists( 'jvw_social_url' ) ? jvw_social_url( 'facebook' ) : 'ht
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Voor alle kinderen van de drie Loonse basisscholen, of van wie een ouder in Loon op Zand woont. Een kaartje kost <strong>€ 20 per kind</strong> voor de hele week.</p>
+<p>Voor alle kinderen van de drie Loonse basisscholen, of van wie een ouder in Loon op Zand woont. Een kaartje kost <strong>[jvw_prijs] per kind</strong> voor de hele week.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"jvw-notice"} -->
-<p class="jvw-notice"><strong>De inschrijving voor 2027 is nog niet geopend.</strong> We maken de datum ruim van tevoren bekend op deze pagina, op Facebook en in Rond de Toren.</p>
+<!-- wp:paragraph -->
+<p>Je schrijft al je kinderen in één keer in en betaalt daarna direct met iDEAL.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
-<!-- wp:button {"textColor":"accent-2","className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-accent-2-color has-text-color wp-element-button" href="<?php echo esc_url( $fb ); ?>" target="_blank" rel="noreferrer noopener">Volg ons op Facebook</a></div>
+<!-- wp:button {"backgroundColor":"accent-6","textColor":"contrast"} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-contrast-color has-accent-6-background-color has-text-color has-background wp-element-button" href="#formulier-kinderen">Kinderen inschrijven</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -67,17 +67,17 @@ $fb   = function_exists( 'jvw_social_url' ) ? jvw_social_url( 'facebook' ) : 'ht
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"accent-3"} -->
-<p class="has-accent-3-color has-text-color">Begeleid een groepje, help achter de schermen of speel mee in het toneel. Ook als je maar 2 of 3 dagen kunt, ben je van harte welkom.</p>
+<p class="has-accent-3-color has-text-color"><strong>Daghulp:</strong> help één of meer dagdelen mee bij de activiteiten, het toneel of het materiaal.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"accent-3"} -->
-<p class="has-accent-3-color has-text-color">Stuur ons een mailtje met je naam, telefoonnummer en welke dagen je kunt. Dan nemen we contact met je op.</p>
+<p class="has-accent-3-color has-text-color"><strong>Weekhulp:</strong> begeleid de hele week een groepje kinderen.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button {"backgroundColor":"accent-6","textColor":"contrast"} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-contrast-color has-accent-6-background-color has-text-color has-background wp-element-button" href="mailto:info@jeugdvakantiewerkloonopzand.nl?subject=Ik%20wil%20vrijwilliger%20worden">Meld je aan per mail</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link has-contrast-color has-accent-6-background-color has-text-color has-background wp-element-button" href="#formulier-vrijwilligers">Aanmelden als vrijwilliger</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -161,6 +161,38 @@ $fb   = function_exists( 'jvw_social_url' ) ? jvw_social_url( 'facebook' ) : 'ht
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size">Lees ook de <a href="<?php echo esc_url( $docs . 'regels-en-afspraken-kaartverkoop.pdf' ); ?>">regels en afspraken rond de kaartverkoop</a> (pdf) en onze <a href="/privacyverklaring/">privacyverklaring</a>. Vragen? Mail naar <a href="mailto:info@jeugdvakantiewerkloonopzand.nl">info@jeugdvakantiewerkloonopzand.nl</a>.</p>
 <!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","anchor":"formulier-kinderen","align":"full","className":"jvw-section jvw-formulier","layout":{"type":"constrained","contentSize":"760px"}} -->
+<section id="formulier-kinderen" class="wp-block-group alignfull jvw-section jvw-formulier">
+<!-- wp:group {"className":"jvw-card","backgroundColor":"base","layout":{"type":"default"}} -->
+<div class="wp-block-group jvw-card has-base-background-color has-background">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Kinderen inschrijven</h2>
+<!-- /wp:heading -->
+
+<!-- wp:shortcode -->
+[jvw_formulier titel="Inschrijven kinderen" wacht_op_opening="1"]
+<!-- /wp:shortcode -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","anchor":"formulier-vrijwilligers","align":"full","className":"jvw-section jvw-formulier","style":{"spacing":{"padding":{"top":"0"}}},"layout":{"type":"constrained","contentSize":"760px"}} -->
+<section id="formulier-vrijwilligers" class="wp-block-group alignfull jvw-section jvw-formulier" style="padding-top:0">
+<!-- wp:group {"className":"jvw-card","backgroundColor":"base","layout":{"type":"default"}} -->
+<div class="wp-block-group jvw-card has-base-background-color has-background">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Aanmelden als vrijwilliger</h2>
+<!-- /wp:heading -->
+
+<!-- wp:shortcode -->
+[jvw_formulier titel="Aanmelden vrijwilligers"]
+<!-- /wp:shortcode -->
 </div>
 <!-- /wp:group -->
 </section>

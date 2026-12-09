@@ -102,6 +102,30 @@ Let op: het patroon neemt de adressen over op het moment dat je het invoegt. Ver
 
 De shortcode toont dezelfde sectie en gebruikt altijd de actuele adressen uit Instellingen → Algemeen. De tekst en foto's van de shortcode-versie zijn niet in Elementor aan te passen; wil je dat, bouw de sectie dan na met Elementor-widgets (Kop, Tekst, Knop, Afbeelding).
 
+## Na een thema-update (sinds 1.3.2)
+
+Upload de nieuwe zip via Weergave → Thema's → Nieuw thema toevoegen → Thema uploaden → **Vervang huidige door geüploade versie**. Open daarna het dashboard als Beheerder:
+
+- **Ontbrekende pagina's worden automatisch aangemaakt** (Home, Inschrijven, Programmaboek, Overnachting Groen, Privacyverklaring), met het juiste patroon en de juiste template. Een pagina die al bestaat, ook als concept of in de prullenbak, wordt nooit aangeraakt. Home wordt alleen aangemaakt als er nog geen statische voorpagina is ingesteld.
+- **Een melding bovenin** toont wat er nieuw is sinds de vorige versie en welke pagina's zijn aangemaakt. Is de Header of Footer ooit in de editor aangepast en is dat onderdeel gewijzigd, dan staat er een link om hem te resetten. Klik **Gezien** om de melding weg te halen.
+- Bij een nieuwe versie: voeg in `inc/onderhoud.php` bij `jvw_wijzigingen()` bovenaan een regel toe met wat er verandert en welke onderdelen gereset moeten worden.
+
+## Prijs en data van de week (sinds 1.3.2)
+
+Vul ze één keer in bij **Instellingen → Jeugdvakantiewerk** (alleen voor Beheerders; het scherm staat in het dashboard en is niet openbaar). Ze verschijnen dan overal: openingsbeeld, pagina Inschrijven, veelgestelde vragen, formulieren en bevestigingsmails.
+
+| Instelling | Shortcode | Voorbeeld |
+|---|---|---|
+| Prijs per kind | `[jvw_prijs]` | € 20 |
+| Eerste en laatste dag | `[jvw_week]` | maandag 30 augustus t/m vrijdag 3 september 2027 |
+| | `[jvw_week kort="1"]` | 30 aug – 3 sep |
+| | `[jvw_jaar]` | 2027 |
+| Opbouwdag (leeg = zaterdag ervoor) | `[jvw_opbouwdag]` | zaterdag 28 augustus |
+| Inschrijving kinderen open vanaf | `[jvw_inschrijving_open]` | zaterdag 6 maart 2027 |
+
+- De shortcodes kun je ook zelf in een tekst zetten, bijvoorbeeld "Een kaartje kost [jvw_prijs]."
+- Zonder datums staat er "volgt snel", en het jaar is het komende zomerseizoen.
+
 ## Maker van de website (1.3.1)
 
 - In het thema staat `Author: n.avontuur` (te zien onder Weergave → Thema's → Themadetails).
@@ -127,7 +151,7 @@ Let op: controleer na het aanzetten in een **privévenster** (niet ingelogd) of 
 
 - Bestuurslijst (op de oude site stond "nog niet volledig up-to-date"; Marcel en Stephanie staan allebei als Voorzitter).
 - Kerncijfers in In het kort (300+ kinderen, 70 vrijwilligers, 100+ activiteiten, 35+ jaar).
-- De gele sticker in het openingsbeeld zegt "Datum volgt snel" en de chip "Zomer 2027": vul de data van de week in zodra ze bekend zijn. Prijs van een kaartje: € 20.
+- Prijs en data van de week: zie "Prijs en data van de week" hieronder. Zolang er geen datum is ingevuld, zegt de gele sticker "Datum volgt snel".
 - Verwijderd: de Corona-vraag (2021), "kaartverkoop 16–31 mei 2020" (vervangen door een algemeen antwoord) en links naar formulieren uit 2018/2019/2020.
 - **Knop "Inschrijven kinderen"** gaat naar de pagina Inschrijven. Het oude Airtable-formulier wordt niet meer gebruikt; het nieuwe formulier komt later op die pagina.
 - **"Meld je aan als vrijwilliger"** gaat naar de pagina Inschrijven, waar vrijwilligers zich voorlopig per mail aanmelden; komt later in een echt formulier.
