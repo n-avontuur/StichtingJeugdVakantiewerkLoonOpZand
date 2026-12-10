@@ -180,7 +180,7 @@ Let op: controleer na het aanzetten in een **privévenster** (niet ingelogd) of 
 ## Getest
 
 - **Versie 1.3.5:** getest in WordPress Playground: sluitingsdatum voorbij (gesloten), sluitingsdatum vandaag (nog open), sluitingsdatum leeg (open tot en met de laatste dag van de week), sluitingsdatum vóór openingsdatum (rode waarschuwing op het instellingenscherm).
-- **Versie 1.3.9 (branch `sponsoren-lopende-band`):** pagina /concept_sponsors/ met de vijf sponsorconcepten voor het bestuur.
+- **Versie 1.3.9 (branch `sponsoren-lopende-band`):** pagina /concept_sponsors/ met de vijf sponsorconcepten voor het bestuur. Getest in WordPress Playground (nieuwste WordPress, PHP 8.3): de pagina wordt bij activeren vanzelf aangemaakt, heeft `noindex, nofollow`, alle vijf concepten tonen de logo's, de band loopt in twee rijen, geen horizontaal scrollen; 298 blokken in de editor, **0 ongeldig** (Home ook 0).
 - **Versie 1.3.8 (branch `sponsoren-lopende-band`):** de knop "Wil je sponsor worden?" opent een pop-up met het sponsorformulier. Openen en sluiten van de pop-up getest op een testpagina; het formulier zelf nog niet in WordPress met Fluent Forms.
 - **Versie 1.3.7 (branch `sponsoren-lopende-band`, nog niet goedgekeurd door de klant):** sponsoren als lopende band in twee rijen, met de knop "Wil je sponsor worden?" eronder. Zie "Sponsoren als lopende band" hierboven voor wat getest is.
 - **Versie 1.3.6:** getest in WordPress Playground: pop-up kinderen en vrijwilligers sluiten met kruisje, Esc en klik ernaast, en direct geopend via `/inschrijven/#formulier-kinderen`; de pagina blijft op dezelfde hoogte en het adres verliest de `#`.
