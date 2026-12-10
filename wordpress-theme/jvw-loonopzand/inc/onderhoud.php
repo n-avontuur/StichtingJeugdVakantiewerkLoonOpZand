@@ -28,6 +28,8 @@ function jvw_vaste_paginas() {
 		'programmaboek'      => array( 'Programmaboek', 'jvw-loonopzand/pagina-programmaboek', '' ),
 		'overnachting-groen' => array( 'Overnachting Groen', 'jvw-loonopzand/pagina-overnachting-groen', '' ),
 		'privacyverklaring'  => array( 'Privacyverklaring', 'jvw-loonopzand/pagina-privacy', '' ),
+		// Tijdelijk (branch sponsoren-lopende-band): de sponsorconcepten voor het bestuur. Niet in het menu, noindex.
+		'concept_sponsors'   => array( 'Concept sponsors', 'jvw-loonopzand/pagina-concept-sponsors', 'page-volle-breedte' ),
 	);
 }
 
@@ -38,6 +40,12 @@ function jvw_vaste_paginas() {
  */
 function jvw_wijzigingen() {
 	return array(
+		'1.3.9' => array(
+			'tekst' => array(
+				'Nieuwe pagina /concept_sponsors/ met vijf ontwerpen voor de sectie Sponsoren, om aan het bestuur te laten zien. De pagina wordt vanzelf aangemaakt, staat niet in het menu en wordt niet door Google gevonden. Verwijder hem als er een keuze is gemaakt.',
+			),
+			'reset' => array(),
+		),
 		'1.3.8' => array(
 			'tekst' => array(
 				'Sponsoren: de knop "Wil je sponsor worden?" opent nu een pop-up met een formulier (bedrijfsnaam, e-mail, website en logo). Importeer eerst het formulier "Sponsor worden" uit jvw-formulieren.json in Fluent Forms. Het logo uploaden werkt alleen met Fluent Forms Pro.',

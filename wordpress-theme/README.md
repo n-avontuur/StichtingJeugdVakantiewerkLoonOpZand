@@ -141,6 +141,7 @@ Deze versie staat op de branch `sponsoren-lopende-band`, zodat de klant eerst ka
 - Bij de instelling **"minder beweging"** op telefoon of computer, of zonder JavaScript, blijft het gewone raster staan.
 - Techniek: de galerij heeft de extra klasse `jvw-sponsors--band`; een klein script (`inc/sponsoren.php`) verdeelt de logo's over twee rijen en zet er een kopie achter zodat de band naadloos rondloopt. De kopieën zijn verborgen voor schermlezers.
 - **Bestaande homepage:** die verandert niet vanzelf. Klik in Home op de galerij met logo's → Blok → Geavanceerd → Extra CSS-klasse(n) → zet er ` jvw-sponsors--band` achter, en voeg een knop "Wil je sponsor worden?" toe. Of vervang de sectie door het patroon "Sponsoren".
+- **Alle vijf concepten bekijken (1.3.9):** de pagina **/concept_sponsors/** toont de vijf ontwerpen (lopende band, prikbord, sponsorniveaus, logo-muur, selectie + uitklappen) met de echte logo's en per concept de voor- en nadelen. Hij wordt na de update vanzelf aangemaakt, staat niet in het menu en heeft `noindex`. Wil je dat alleen het bestuur hem kan zien, zet dan bij de pagina Zichtbaarheid op **Met wachtwoord beveiligd**. Verwijder de pagina (en de regel `concept_sponsors` in `inc/onderhoud.php`) als er een keuze is gemaakt.
 - **Terug naar het raster:** haal `jvw-sponsors--band` weer weg bij de galerij, of installeer de zip van `main`.
 
 ## Maker van de website (1.3.1)
@@ -179,6 +180,7 @@ Let op: controleer na het aanzetten in een **privévenster** (niet ingelogd) of 
 ## Getest
 
 - **Versie 1.3.5:** getest in WordPress Playground: sluitingsdatum voorbij (gesloten), sluitingsdatum vandaag (nog open), sluitingsdatum leeg (open tot en met de laatste dag van de week), sluitingsdatum vóór openingsdatum (rode waarschuwing op het instellingenscherm).
+- **Versie 1.3.9 (branch `sponsoren-lopende-band`):** pagina /concept_sponsors/ met de vijf sponsorconcepten voor het bestuur.
 - **Versie 1.3.8 (branch `sponsoren-lopende-band`):** de knop "Wil je sponsor worden?" opent een pop-up met het sponsorformulier. Openen en sluiten van de pop-up getest op een testpagina; het formulier zelf nog niet in WordPress met Fluent Forms.
 - **Versie 1.3.7 (branch `sponsoren-lopende-band`, nog niet goedgekeurd door de klant):** sponsoren als lopende band in twee rijen, met de knop "Wil je sponsor worden?" eronder. Zie "Sponsoren als lopende band" hierboven voor wat getest is.
 - **Versie 1.3.6:** getest in WordPress Playground: pop-up kinderen en vrijwilligers sluiten met kruisje, Esc en klik ernaast, en direct geopend via `/inschrijven/#formulier-kinderen`; de pagina blijft op dezelfde hoogte en het adres verliest de `#`.

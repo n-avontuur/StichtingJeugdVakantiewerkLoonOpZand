@@ -47,3 +47,15 @@ add_action( 'wp_enqueue_scripts', function () {
 JS
 	);
 } );
+
+/*
+ * De pagina concept_sponsors (sponsorconcepten voor het bestuur) niet laten
+ * opnemen door zoekmachines. Hij staat ook niet in het menu.
+ */
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( is_page( 'concept_sponsors' ) ) {
+		$robots['noindex']  = true;
+		$robots['nofollow'] = true;
+	}
+	return $robots;
+} );
