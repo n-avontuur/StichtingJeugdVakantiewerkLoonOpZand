@@ -3,7 +3,7 @@
  * Title: Sponsoren
  * Slug: jvw-loonopzand/sponsoren
  * Categories: jvw, gallery
- * Description: Wit paneel met ronde bovenhoeken: tekst over sponsoring en een raster met sponsorlogo's. Logo toevoegen: klik op de galerij en kies 'Toevoegen'.
+ * Description: Wit paneel met ronde bovenhoeken: tekst over sponsoring, sponsorlogo's als lopende band (twee rijen) en een knop 'Wil je sponsor worden?'. Logo toevoegen: klik op de galerij en kies 'Toevoegen'.
  */
 $dir = get_stylesheet_directory_uri() . '/assets/images/sponsoren/';
 ?>
@@ -17,12 +17,8 @@ $dir = get_stylesheet_directory_uri() . '/assets/images/sponsoren/';
 <p class="has-text-align-center">Stichting Jeugdvakantiewerk Loon op Zand is voor een groot deel afhankelijk van bijdragen van organisaties en bedrijven uit Loon op Zand en omgeving. Dankzij deze sponsoren is de week mogelijk. Onze grote dank!</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"align":"center"} -->
-<p class="has-text-align-center">Wilt u ook sponsor worden? Mail naar <a href="mailto:info@jeugdvakantiewerkloonopzand.nl">info@jeugdvakantiewerkloonopzand.nl</a>, dan nemen we contact met u op.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:gallery {"columns":6,"imageCrop":false,"linkTo":"none","sizeSlug":"full","align":"wide","className":"jvw-sponsors","style":{"spacing":{"blockGap":{"top":"1rem","left":"1rem"}}}} -->
-<figure class="wp-block-gallery alignwide has-nested-images columns-6 jvw-sponsors">
+<!-- wp:gallery {"columns":6,"imageCrop":false,"linkTo":"none","sizeSlug":"full","align":"wide","className":"jvw-sponsors jvw-sponsors--band","style":{"spacing":{"blockGap":{"top":"1rem","left":"1rem"}}}} -->
+<figure class="wp-block-gallery alignwide has-nested-images columns-6 jvw-sponsors jvw-sponsors--band">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
 <figure class="wp-block-image size-full"><img src="<?php echo esc_url( $dir . 'uno.png' ); ?>" alt="Uno Animo"/></figure>
 <!-- /wp:image -->
@@ -136,5 +132,13 @@ $dir = get_stylesheet_directory_uri() . '/assets/images/sponsoren/';
 <!-- /wp:image -->
 </figure>
 <!-- /wp:gallery -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"1.5rem"}}}} -->
+<div class="wp-block-buttons" style="margin-top:1.5rem">
+<!-- wp:button {"backgroundColor":"accent-6","textColor":"contrast"} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-contrast-color has-accent-6-background-color has-text-color has-background wp-element-button" href="mailto:info@jeugdvakantiewerkloonopzand.nl?subject=Sponsor%20worden">Wil je sponsor worden?</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
 </section>
 <!-- /wp:group -->

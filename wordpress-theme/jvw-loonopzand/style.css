@@ -2,7 +2,7 @@
 Theme Name:   JVW Loon op Zand
 Description:  Child theme van Twenty Twenty-Five voor Stichting Jeugdvakantiewerk Loon op Zand. Ontwerp "Zomerfeest": paarse huisstijl met zonnegeel, ronde vormen, Oswald + Open Sans (lokaal gehost), vergrendelde homepage-secties die redacteuren wel kunnen bewerken maar niet kapot kunnen schuiven.
 Template:     twentytwentyfive
-Version:      1.3.6
+Version:      1.3.7
 Author:       n.avontuur
 Requires at least: 6.7
 Requires PHP: 7.4
@@ -355,6 +355,45 @@ body.admin-bar .jvw-header { top: 32px; }
 /* Laatste sponsorlogo niet uitrekken over de hele rij */
 .jvw-sponsors.wp-block-gallery.has-nested-images figure.wp-block-image {
 	flex-grow: 0;
+}
+
+/* Lopende band: het script (inc/sponsoren.php) zet de logo's in twee rijen
+   die in tegengestelde richting schuiven. Zonder script, in de editor en bij
+   "minder beweging" blijft het gewone raster hierboven staan. */
+.jvw-sponsors--band.is-band {
+	display: block !important;
+	overflow: hidden;
+}
+.jvw-band-rail {
+	overflow: hidden;
+	padding: 0.5rem 0;
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.jvw-band-track {
+	display: flex;
+	gap: 1rem;
+	width: max-content;
+	animation: jvw-band 70s linear infinite;
+}
+.jvw-band-rail--terug .jvw-band-track {
+	animation-direction: reverse;
+	animation-duration: 80s;
+}
+.jvw-band-rail:hover .jvw-band-track,
+.jvw-band-rail:focus-within .jvw-band-track {
+	animation-play-state: paused;
+}
+.jvw-sponsors--band.is-band figure.wp-block-image {
+	flex: none !important;
+	width: 170px !important;
+	margin: 0 !important;
+}
+@keyframes jvw-band {
+	to { transform: translateX(-50%); }
+}
+@media (max-width: 600px) {
+	.jvw-sponsors--band.is-band figure.wp-block-image { width: 130px !important; }
 }
 
 /* ==========================================================================

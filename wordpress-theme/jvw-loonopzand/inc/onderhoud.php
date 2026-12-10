@@ -38,6 +38,13 @@ function jvw_vaste_paginas() {
  */
 function jvw_wijzigingen() {
 	return array(
+		'1.3.7' => array(
+			'tekst' => array(
+				'Sponsoren: de logo\'s schuiven nu als lopende band in twee rijen voorbij (stil met de muis erop), met daaronder de knop "Wil je sponsor worden?". Bij "minder beweging" op telefoon of computer blijft het gewone raster staan.',
+				'Je homepage verandert niet vanzelf mee. Snelste manier: open Home, klik op de galerij met logo\'s → Blok → Geavanceerd → Extra CSS-klasse(n) en zet er jvw-sponsors--band achter (met een spatie). Voeg daaronder een knop toe "Wil je sponsor worden?". Of vervang de sectie door het patroon "Sponsoren".',
+			),
+			'reset' => array(),
+		),
 		'1.3.6' => array(
 			'tekst' => array(
 				'Pagina Inschrijven: als je een pop-up sluit (kruisje, Esc of ernaast klikken), blijft de pagina staan waar hij was en springt hij niet meer naar beneden.',

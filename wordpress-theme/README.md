@@ -130,6 +130,18 @@ Vul ze één keer in bij **Instellingen → Jeugdvakantiewerk** (alleen voor Beh
 - Zonder datums staat er "volgt snel", en het jaar is het komende zomerseizoen.
 - **Inschrijving kinderen open en dicht (sinds 1.3.4):** het kinderformulier is open van *Inschrijving kinderen open vanaf* tot en met *Inschrijving kinderen open tot en met* (sinds 1.3.5; leeg = de *Laatste dag van de week*). Daarna staat er "De inschrijving voor … is gesloten" en weigert het thema ook inzendingen op de server. Form Scheduling in Fluent Forms werkt daarnaast nog steeds.
 
+## Sponsoren als lopende band (1.3.7, aparte branch)
+
+Deze versie staat op de branch `sponsoren-lopende-band`, zodat de klant eerst kan kijken. Op `main` blijft het raster met tegels.
+
+- De logo's schuiven in **twee rijen** in tegengestelde richting voorbij. Met de muis erop (of met Tab op een logo) staat de band stil.
+- Onder de band staat de knop **"Wil je sponsor worden?"**. Die opent een mail aan info@ met als onderwerp "Sponsor worden".
+- Logo's toevoegen gaat zoals altijd: klik op de galerij → **Toevoegen**. In de editor zie je gewoon het raster; de band verschijnt alleen op de website.
+- Bij de instelling **"minder beweging"** op telefoon of computer, of zonder JavaScript, blijft het gewone raster staan.
+- Techniek: de galerij heeft de extra klasse `jvw-sponsors--band`; een klein script (`inc/sponsoren.php`) verdeelt de logo's over twee rijen en zet er een kopie achter zodat de band naadloos rondloopt. De kopieën zijn verborgen voor schermlezers.
+- **Bestaande homepage:** die verandert niet vanzelf. Klik in Home op de galerij met logo's → Blok → Geavanceerd → Extra CSS-klasse(n) → zet er ` jvw-sponsors--band` achter, en voeg een knop "Wil je sponsor worden?" toe. Of vervang de sectie door het patroon "Sponsoren".
+- **Terug naar het raster:** haal `jvw-sponsors--band` weer weg bij de galerij, of installeer de zip van `main`.
+
 ## Maker van de website (1.3.1)
 
 - In het thema staat `Author: n.avontuur` (te zien onder Weergave → Thema's → Themadetails).
@@ -166,6 +178,7 @@ Let op: controleer na het aanzetten in een **privévenster** (niet ingelogd) of 
 ## Getest
 
 - **Versie 1.3.5:** getest in WordPress Playground: sluitingsdatum voorbij (gesloten), sluitingsdatum vandaag (nog open), sluitingsdatum leeg (open tot en met de laatste dag van de week), sluitingsdatum vóór openingsdatum (rode waarschuwing op het instellingenscherm).
+- **Versie 1.3.7 (branch `sponsoren-lopende-band`, nog niet goedgekeurd door de klant):** sponsoren als lopende band in twee rijen, met de knop "Wil je sponsor worden?" eronder. Zie "Sponsoren als lopende band" hierboven voor wat getest is.
 - **Versie 1.3.6:** getest in WordPress Playground: pop-up kinderen en vrijwilligers sluiten met kruisje, Esc en klik ernaast, en direct geopend via `/inschrijven/#formulier-kinderen`; de pagina blijft op dezelfde hoogte en het adres verliest de `#`.
 - **Versie 1.3.4:** getest in WordPress Playground met de gratis Fluent Forms: kinderformulier vóór de openingsdatum (melding "opent op …"), open (formulier), na de laatste dag (melding "gesloten"), zonder datums (open); de status klopt bovenaan Instellingen → Jeugdvakantiewerk. Een volledig ingevuld formulier dat na de sluiting nog wordt verstuurd, krijgt "De inschrijving is gesloten." en wordt niet opgeslagen. Het vrijwilligersformulier blijft altijd open.
 - **Versie 1.3.3:** getest in WordPress Playground (nieuwste WordPress, Twenty Twenty-Five, PHP 8.3, gratis Fluent Forms met de geïmporteerde formulieren). Pop-ups openen via de knoppen en via een link met `#formulier-kinderen`; scrollen binnen de pop-up, sluitknop blijft zichtbaar, sluiten met Esc, bij een fout springt de pop-up naar het eerste foute veld, datumkiezer werkt, mobiel 375 px zonder horizontaal scrollen. Alle 14 JVW-patronen en de pagina: **0 ongeldige blokken**. Niet getest: betalen (Fluent Forms Pro + Mollie), en op de echte server.

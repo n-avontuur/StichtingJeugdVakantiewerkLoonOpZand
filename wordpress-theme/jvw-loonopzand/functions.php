@@ -31,6 +31,9 @@ require_once __DIR__ . '/inc/instellingen.php';
 // Formulieren (Fluent Forms) op de pagina Inschrijven: [jvw_formulier titel="..."].
 require_once __DIR__ . '/inc/formulieren.php';
 
+// Sponsorlogo's als lopende band (twee rijen).
+require_once __DIR__ . '/inc/sponsoren.php';
+
 add_action( 'after_setup_theme', function () {
 	add_editor_style( 'style.css' );
 
