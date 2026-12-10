@@ -135,7 +135,8 @@ Vul ze één keer in bij **Instellingen → Jeugdvakantiewerk** (alleen voor Beh
 Deze versie staat op de branch `sponsoren-lopende-band`, zodat de klant eerst kan kijken. Op `main` blijft het raster met tegels.
 
 - De logo's schuiven in **twee rijen** in tegengestelde richting voorbij. Met de muis erop (of met Tab op een logo) staat de band stil.
-- Onder de band staat de knop **"Wil je sponsor worden?"**. Die opent een mail aan info@ met als onderwerp "Sponsor worden".
+- Onder de band staat de knop **"Wil je sponsor worden?"**. Sinds 1.3.8 opent die een **pop-up met het formulier "Sponsor worden"** (Fluent Forms): naam van het bedrijf, contactpersoon (optioneel), e-mail, website (optioneel), logo (optioneel) en een bericht (optioneel). De sponsor krijgt een bevestiging per mail, het bestuur een melding met het logo als bijlage-link. Zie [fluent-forms/README.md](fluent-forms/README.md).
+- **Logo uploaden kan alleen met Fluent Forms Pro.** In de gratis versie verschijnt dat veld niet; sponsors kunnen hun logo dan mailen naar info@.
 - Logo's toevoegen gaat zoals altijd: klik op de galerij → **Toevoegen**. In de editor zie je gewoon het raster; de band verschijnt alleen op de website.
 - Bij de instelling **"minder beweging"** op telefoon of computer, of zonder JavaScript, blijft het gewone raster staan.
 - Techniek: de galerij heeft de extra klasse `jvw-sponsors--band`; een klein script (`inc/sponsoren.php`) verdeelt de logo's over twee rijen en zet er een kopie achter zodat de band naadloos rondloopt. De kopieën zijn verborgen voor schermlezers.
@@ -178,6 +179,7 @@ Let op: controleer na het aanzetten in een **privévenster** (niet ingelogd) of 
 ## Getest
 
 - **Versie 1.3.5:** getest in WordPress Playground: sluitingsdatum voorbij (gesloten), sluitingsdatum vandaag (nog open), sluitingsdatum leeg (open tot en met de laatste dag van de week), sluitingsdatum vóór openingsdatum (rode waarschuwing op het instellingenscherm).
+- **Versie 1.3.8 (branch `sponsoren-lopende-band`):** de knop "Wil je sponsor worden?" opent een pop-up met het sponsorformulier. Openen en sluiten van de pop-up getest op een testpagina; het formulier zelf nog niet in WordPress met Fluent Forms.
 - **Versie 1.3.7 (branch `sponsoren-lopende-band`, nog niet goedgekeurd door de klant):** sponsoren als lopende band in twee rijen, met de knop "Wil je sponsor worden?" eronder. Zie "Sponsoren als lopende band" hierboven voor wat getest is.
 - **Versie 1.3.6:** getest in WordPress Playground: pop-up kinderen en vrijwilligers sluiten met kruisje, Esc en klik ernaast, en direct geopend via `/inschrijven/#formulier-kinderen`; de pagina blijft op dezelfde hoogte en het adres verliest de `#`.
 - **Versie 1.3.4:** getest in WordPress Playground met de gratis Fluent Forms: kinderformulier vóór de openingsdatum (melding "opent op …"), open (formulier), na de laatste dag (melding "gesloten"), zonder datums (open); de status klopt bovenaan Instellingen → Jeugdvakantiewerk. Een volledig ingevuld formulier dat na de sluiting nog wordt verstuurd, krijgt "De inschrijving is gesloten." en wordt niet opgeslagen. Het vrijwilligersformulier blijft altijd open.

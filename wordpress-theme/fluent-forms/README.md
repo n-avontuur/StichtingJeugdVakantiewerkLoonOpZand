@@ -1,12 +1,13 @@
 # Formulieren (Fluent Forms)
 
-`jvw-formulieren.json` bevat drie formulieren:
+`jvw-formulieren.json` bevat vier formulieren:
 
 | Formulier | Wat | Gebaseerd op (Airtable) |
 |---|---|---|
 | **Inschrijven kinderen** | Een ouder schrijft **alle kinderen in één keer** in. Eerst de gegevens van de ouder, dan "Hoeveel kinderen?" (1 t/m 8); per kind verschijnt een blok met naam, geboortedatum, school, groep, groepje en allergieën. | Inschrijfformulier kinderen |
 | **Aanmelden vrijwilligers** | Eerst de keuze **Daghulp** (een of meer dagdelen bij activiteiten, toneel of materiaal) of **Weekhulp** (de hele week groepsbegeleiding). Daarna verschijnen de vragen die bij die keuze horen. | Daghulp: "Formulier vrijwilligers daghulp" (2027). Weekhulp: "Inschrijfformulier vrijwilligers" (2026) |
 | **Maillijst vrijwilligers** | Aanmelden voor de maillijst van volgend jaar. | Maillijst vrijwilligers |
+| **Sponsor worden** (thema 1.3.8, branch `sponsoren-lopende-band`) | Naam van het bedrijf, contactpersoon (optioneel), e-mail, website (optioneel), logo (optioneel, png/jpg/pdf, max. 5 MB) en bericht (optioneel). Opent als pop-up via de knop "Wil je sponsor worden?" in de sectie Sponsoren. | Nieuw, niet uit Airtable |
 
 De velden uit Airtable staan in [../../docs/inschrijfformulieren-airtable.md](../../docs/inschrijfformulieren-airtable.md).
 
@@ -33,6 +34,12 @@ De prijs per kind, de data van de week, de opbouwdag en "inschrijving open vanaf
 - **Conditionele velden zijn aangenomen** (groep bij een Loonse school, "Welke school en groep?" bij Anders). Marcel controleert dit nog.
 - **Telefoon** is een gewoon tekstveld (het telefoonveld met controle zit in Pro). "Nogmaals je e-mail" is weggelaten, want de gratis versie kan niet controleren of twee velden gelijk zijn.
 
+## Sponsor worden
+
+- **Logo uploaden zit in Fluent Forms Pro** (veld File Upload). In de gratis versie verschijnt het veld niet en werkt de rest van het formulier gewoon; sponsors kunnen hun logo dan mailen.
+- Geüploade logo's staan in Fluent Forms → Entries bij de inzending, en als link in de mail aan het bestuur. Een logo op de site zetten blijft handwerk: download het logo en voeg het toe aan de galerij met sponsoren.
+- Dit formulier is met de hand aan de JSON toegevoegd, niet via `bouw-formulieren.js`.
+
 ## Bevestigingsmails
 
 Al ingesteld (werkt in de gratis versie), te zien en aan te passen per formulier onder Settings → **Email Notifications**:
@@ -43,6 +50,8 @@ Al ingesteld (werkt in de gratis versie), te zien en aan te passen per formulier
 | Inschrijven kinderen | Melding aan bestuur | het beheerdersadres van de site |
 | Aanmelden vrijwilligers | Bevestiging daghulp / Bevestiging weekhulp | de vrijwilliger (alleen de mail die bij de keuze hoort) |
 | Aanmelden vrijwilligers | Melding aan bestuur | het beheerdersadres van de site |
+| Sponsor worden | Bevestiging aan sponsor | het ingevulde e-mailadres |
+| Sponsor worden | Melding aan bestuur (antwoorden gaan direct naar de sponsor) | het beheerdersadres van de site |
 
 - In elke mail staat "Dit heb je ingevuld": alleen ingevulde velden, met "Kind 1:", "Kind 2:" enz. ervoor.
 - Antwoorden gaan naar info@jeugdvakantiewerkloonopzand.nl. De voettekst (naam van de stichting) komt uit het thema.

@@ -3,7 +3,7 @@
  * Title: Sponsoren
  * Slug: jvw-loonopzand/sponsoren
  * Categories: jvw, gallery
- * Description: Wit paneel met ronde bovenhoeken: tekst over sponsoring, sponsorlogo's als lopende band (twee rijen) en een knop 'Wil je sponsor worden?'. Logo toevoegen: klik op de galerij en kies 'Toevoegen'.
+ * Description: Wit paneel met ronde bovenhoeken: tekst over sponsoring, sponsorlogo's als lopende band (twee rijen) en een knop 'Wil je sponsor worden?' die een pop-up met het formulier opent. Logo toevoegen: klik op de galerij en kies 'Toevoegen'.
  */
 $dir = get_stylesheet_directory_uri() . '/assets/images/sponsoren/';
 ?>
@@ -136,9 +136,41 @@ $dir = get_stylesheet_directory_uri() . '/assets/images/sponsoren/';
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"1.5rem"}}}} -->
 <div class="wp-block-buttons" style="margin-top:1.5rem">
 <!-- wp:button {"backgroundColor":"accent-6","textColor":"contrast"} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-contrast-color has-accent-6-background-color has-text-color has-background wp-element-button" href="mailto:info@jeugdvakantiewerkloonopzand.nl?subject=Sponsor%20worden">Wil je sponsor worden?</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link has-contrast-color has-accent-6-background-color has-text-color has-background wp-element-button" href="#formulier-sponsor">Wil je sponsor worden?</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
+
+<!-- wp:group {"tagName":"section","anchor":"formulier-sponsor","align":"full","className":"jvw-popup","layout":{"type":"default"}} -->
+<section id="formulier-sponsor" class="wp-block-group alignfull jvw-popup">
+<!-- wp:group {"className":"jvw-popup-box jvw-card","backgroundColor":"base","layout":{"type":"default"}} -->
+<div class="wp-block-group jvw-popup-box jvw-card has-base-background-color has-background">
+<!-- wp:html -->
+<div class="jvw-popup-balk"><a class="jvw-popup-sluiten" href="#sponsoren" aria-label="Sluiten" title="Sluiten">&times;</a></div>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"jvw-chip"} -->
+<p class="jvw-chip">Sponsoren · Zomer [jvw_jaar]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Sponsor worden</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color">Met jouw bijdrage maken we een week vol activiteiten mogelijk voor meer dan 300 kinderen uit Loon op Zand. Laat je gegevens achter, dan nemen we contact met je op. Je logo komt daarna in de rij met sponsoren op deze website.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"jvw-popup-kop jvw-popup-kop--formulier"} -->
+<h3 class="wp-block-heading jvw-popup-kop jvw-popup-kop--formulier">Vul het formulier in</h3>
+<!-- /wp:heading -->
+
+<!-- wp:shortcode -->
+[jvw_formulier titel="Sponsor worden" gesloten="Het formulier is op dit moment niet beschikbaar. Mail ons gerust: info@jeugdvakantiewerkloonopzand.nl."]
+<!-- /wp:shortcode -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
 </section>
 <!-- /wp:group -->

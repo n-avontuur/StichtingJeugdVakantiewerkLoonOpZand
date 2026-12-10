@@ -38,6 +38,13 @@ function jvw_vaste_paginas() {
  */
 function jvw_wijzigingen() {
 	return array(
+		'1.3.8' => array(
+			'tekst' => array(
+				'Sponsoren: de knop "Wil je sponsor worden?" opent nu een pop-up met een formulier (bedrijfsnaam, e-mail, website en logo). Importeer eerst het formulier "Sponsor worden" uit jvw-formulieren.json in Fluent Forms. Het logo uploaden werkt alleen met Fluent Forms Pro.',
+				'Je homepage verandert niet vanzelf mee: vervang de sectie Sponsoren door het patroon "Sponsoren", of zet de link van de knop op #formulier-sponsor en voeg de pop-up toe vanuit het patroon.',
+			),
+			'reset' => array(),
+		),
 		'1.3.7' => array(
 			'tekst' => array(
 				'Sponsoren: de logo\'s schuiven nu als lopende band in twee rijen voorbij (stil met de muis erop), met daaronder de knop "Wil je sponsor worden?". Bij "minder beweging" op telefoon of computer blijft het gewone raster staan.',
