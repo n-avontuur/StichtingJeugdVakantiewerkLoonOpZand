@@ -2,7 +2,7 @@
 Theme Name:   JVW Loon op Zand
 Description:  Child theme van Twenty Twenty-Five voor Stichting Jeugdvakantiewerk Loon op Zand. Ontwerp "Zomerfeest": paarse huisstijl met zonnegeel, ronde vormen, Oswald + Open Sans (lokaal gehost), vergrendelde homepage-secties die redacteuren wel kunnen bewerken maar niet kapot kunnen schuiven.
 Template:     twentytwentyfive
-Version:      1.4.1
+Version:      1.4.2
 Author:       n.avontuur
 Requires at least: 6.7
 Requires PHP: 7.4
@@ -604,6 +604,83 @@ body.admin-bar .jvw-header { top: 32px; }
 
 @media (prefers-reduced-motion: reduce) {
 	.jvw-polaroid { transition: none; }
+}
+
+/* Footer-concepten (1.4.2): een nagebouwde footer in een kaart */
+.jvw-fc {
+	position: relative;
+	border-radius: 28px;
+	padding: clamp(1.6rem, 4vw, 2.8rem) clamp(1.2rem, 4vw, 2.8rem) 1.2rem;
+}
+.jvw-fc a { color: #fff; }
+.jvw-fc p { margin: 0 0 0.6rem; }
+.jvw-fc-titel {
+	font-family: var(--wp--preset--font-family--oswald, Oswald, sans-serif);
+	font-size: clamp(1.8rem, 4vw, 2.4rem);
+	font-weight: 600;
+	line-height: 1.1;
+}
+.jvw-fc-kop.wp-block-heading { color: #fff; font-size: 1.25rem; margin: 0 0 0.5rem; }
+.jvw-fc-zacht { color: var(--wp--preset--color--accent-5); }
+.jvw-fc-credit {
+	border-top: 1px solid rgba(255, 255, 255, 0.2);
+	margin-top: 1.4rem !important;
+	padding-top: 1rem;
+	font-size: 0.8rem;
+	color: var(--wp--preset--color--accent-5);
+}
+
+/* A: golvende bovenrand met een zon */
+.jvw-fc--golf { border-radius: 0 0 28px 28px; margin-top: 50px; }
+.jvw-fc--golf::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -25px;
+	height: 26px;
+	background: radial-gradient(circle at 26px 26px, var(--wp--preset--color--accent-2) 25px, transparent 26px) 0 0 / 52px 26px repeat-x;
+}
+.jvw-fc--golf::after {
+	content: "";
+	position: absolute;
+	right: clamp(1rem, 5vw, 3rem);
+	top: -38px;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--accent-6);
+	box-shadow: 0 0 0 10px rgba(255, 199, 44, 0.25);
+}
+
+/* B: grote afsluiter */
+.jvw-fc--groot { text-align: center; padding-top: clamp(2.5rem, 6vw, 4rem); }
+.jvw-fc-chip.jvw-chip { background: var(--wp--preset--color--accent-6); color: var(--wp--preset--color--contrast); border-color: transparent; }
+.jvw-fc-groot {
+	font-family: var(--wp--preset--font-family--oswald, Oswald, sans-serif);
+	font-size: clamp(2.8rem, 9vw, 5.5rem);
+	font-weight: 700;
+	line-height: 1;
+	margin: 0.6rem 0 0.4rem !important;
+}
+.jvw-fc-week { font-size: 1.2rem; color: var(--wp--preset--color--accent-6); font-weight: 600; }
+.jvw-fc--groot .wp-block-buttons { justify-content: center; margin: 1.2rem 0 1.8rem; }
+.jvw-fc--groot .is-style-outline .wp-block-button__link { color: #fff; border-color: #fff; background: transparent; }
+.jvw-fc-regel { font-size: 0.95rem; }
+
+/* C: compact */
+.jvw-fc--compact { padding-top: 1.4rem; }
+.jvw-fc-strook { gap: 1rem 2rem; }
+.jvw-fc-strook p { margin: 0; font-size: 0.95rem; }
+
+/* D: route en snelle links */
+.jvw-fc--route .wp-block-buttons { margin-top: 0.8rem; }
+
+.jvw-fc-kolommen { gap: 1.5rem 2rem; }
+@media (min-width: 782px) {
+	.jvw-fc--golf .jvw-fc-kolommen > .wp-block-column:first-child { flex: 0 0 40%; }
+	.jvw-fc--route .jvw-fc-kolommen > .wp-block-column:first-child { flex: 0 0 30%; }
+	.jvw-fc--route .jvw-fc-kolommen a[href^="mailto"] { font-size: 0.85rem; }
 }
 
 /* 5. Selectie: uitklapblok met de rest */

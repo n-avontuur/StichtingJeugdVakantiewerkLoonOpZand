@@ -5,7 +5,7 @@
  * Categories: jvw
  * Post Types: page
  * Block Types: core/post-content
- * Description: Pagina 'concept_onderdelen' om aan het bestuur te laten zien: per onderdeel (Vragen, Bestuur, Vrijwilligers, Volg ons) twee ontwerpen met de voor- en nadelen. Niet in het menu en niet vindbaar in Google.
+ * Description: Pagina 'concept_onderdelen' om aan het bestuur te laten zien: per onderdeel (Vragen, Bestuur, Vrijwilligers, Volg ons) twee ontwerpen en vier voor de footer met de voor- en nadelen. Niet in het menu en niet vindbaar in Google.
  */
 $img = get_stylesheet_directory_uri() . '/assets/images/';
 ?>
@@ -18,15 +18,15 @@ $img = get_stylesheet_directory_uri() . '/assets/images/';
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"jvw-hero-title"} -->
-<h1 class="wp-block-heading jvw-hero-title">Ideeën voor vier onderdelen</h1>
+<h1 class="wp-block-heading jvw-hero-title">Ideeën voor vijf onderdelen</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"jvw-lead"} -->
-<p class="jvw-lead">Per onderdeel staan hier twee ontwerpen, met de voor- en nadelen. Tekst die er als <em>Voorbeeldtekst</em> staat, moet nog aangeleverd worden. Deze pagina staat niet in het menu en wordt niet door Google gevonden.</p>
+<p class="jvw-lead">Per onderdeel staan hier twee ontwerpen (voor de footer vier), met de voor- en nadelen. Tekst die er als <em>Voorbeeldtekst</em> staat, moet nog aangeleverd worden. Deze pagina staat niet in het menu en wordt niet door Google gevonden.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"jvw-concept-nav"} -->
-<p class="jvw-concept-nav"><a href="#vragen-a">Vragen</a> · <a href="#bestuur-a">Bestuur</a> · <a href="#vrijwilligers-a">Vrijwilligers</a> · <a href="#volg-ons-a">Volg ons</a></p>
+<p class="jvw-concept-nav"><a href="#vragen-a">Vragen</a> · <a href="#bestuur-a">Bestuur</a> · <a href="#vrijwilligers-a">Vrijwilligers</a> · <a href="#volg-ons-a">Volg ons</a> · <a href="#footer-a">Footer</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -1007,6 +1007,456 @@ $img = get_stylesheet_directory_uri() . '/assets/images/';
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li>Instagram-adres moet nog worden ingevuld.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","anchor":"footer-a","align":"full","className":"jvw-section jvw-panel jvw-panel--round jvw-concept","style":{"spacing":{"blockGap":"1.25rem","margin":{"top":"1.5rem"}}},"backgroundColor":"base","layout":{"type":"constrained"}} -->
+<section id="footer-a" class="wp-block-group alignfull jvw-section jvw-panel jvw-panel--round jvw-concept has-base-background-color has-background" style="margin-top:1.5rem">
+<!-- wp:paragraph {"className":"jvw-chip"} -->
+<p class="jvw-chip">Footer · concept A</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Golvende rand</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>De footer van nu, maar met een golvende bovenrand en een zonnetje. Speelser, past bij de ronde vormen op de rest van de site.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"align":"wide","className":"jvw-fc jvw-fc--golf","backgroundColor":"accent-2","textColor":"base","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide jvw-fc jvw-fc--golf has-base-color has-accent-2-background-color has-text-color has-background">
+<!-- wp:columns {"className":"jvw-fc-kolommen"} -->
+<div class="wp-block-columns jvw-fc-kolommen">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:paragraph {"className":"jvw-fc-titel"} -->
+<p class="jvw-fc-titel">Tot deze zomer!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"jvw-fc-zacht"} -->
+<p class="jvw-fc-zacht">Stichting Jeugdvakantiewerk Loon op Zand<br>Immerseelstraat 15, 5175 CH Loon op Zand</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:heading {"level":3,"className":"jvw-fc-kop"} -->
+<h3 class="wp-block-heading jvw-fc-kop">Contact</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="mailto:info@jeugdvakantiewerkloonopzand.nl">info@jeugdvakantiewerkloonopzand.nl</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:social-links {"iconColor":"accent-2","iconColorValue":"#612E76","iconBackgroundColor":"base","iconBackgroundColorValue":"#FFFFFF","openInNewTab":true,"className":"is-style-default"} -->
+<ul class="wp-block-social-links has-icon-color has-icon-background-color is-style-default">
+<!-- wp:social-link {"url":"https://www.facebook.com/jeugdvakantiewerkloonopzand/","service":"facebook","label":"Facebook"} /-->
+</ul>
+<!-- /wp:social-links -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:heading {"level":3,"className":"jvw-fc-kop"} -->
+<h3 class="wp-block-heading jvw-fc-kop">Regels &amp; privacy</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="/wp-content/themes/jvw-loonopzand/assets/docs/regels-en-afspraken-kaartverkoop.pdf">Regels en afspraken kaartverkoop</a> (pdf)<br><a href="/privacyverklaring/">Privacyverklaring</a></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph {"className":"jvw-fc-credit"} -->
+<p class="jvw-fc-credit">Website gemaakt door n.avontuur</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:columns {"align":"wide","className":"jvw-concept-notes","style":{"spacing":{"margin":{"top":"1.5rem"}}}} -->
+<div class="wp-block-columns alignwide jvw-concept-notes" style="margin-top:1.5rem">
+<!-- wp:column {"className":"jvw-concept-note"} -->
+<div class="wp-block-column jvw-concept-note">
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Bouwen</h4>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Zelfde inhoud als nu.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Golfrand en zon met CSS.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"jvw-concept-note"} -->
+<div class="wp-block-column jvw-concept-note">
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Voordelen</h4>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Vrolijker einde van de pagina.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Niets nieuws om bij te houden.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"jvw-concept-note"} -->
+<div class="wp-block-column jvw-concept-note">
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Nadelen</h4>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Inhoudelijk niets nieuws.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","anchor":"footer-b","align":"full","className":"jvw-section jvw-panel jvw-panel--round jvw-concept","style":{"spacing":{"blockGap":"1.25rem","margin":{"top":"1.5rem"}}},"backgroundColor":"base","layout":{"type":"constrained"}} -->
+<section id="footer-b" class="wp-block-group alignfull jvw-section jvw-panel jvw-panel--round jvw-concept has-base-background-color has-background" style="margin-top:1.5rem">
+<!-- wp:paragraph {"className":"jvw-chip"} -->
+<p class="jvw-chip">Footer · concept B</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Grote afsluiter</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Een groot "Tot deze zomer!" met de datum van de week en twee knoppen: inschrijven en vrijwilliger worden. Contact en regels in één regel eronder.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"align":"wide","className":"jvw-fc jvw-fc--groot","backgroundColor":"accent-2","textColor":"base","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide jvw-fc jvw-fc--groot has-base-color has-accent-2-background-color has-text-color has-background">
+<!-- wp:paragraph {"align":"center","className":"jvw-chip jvw-fc-chip"} -->
+<p class="has-text-align-center jvw-chip jvw-fc-chip">Zomer [jvw_jaar]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"align":"center","className":"jvw-fc-groot"} -->
+<p class="has-text-align-center jvw-fc-groot">Tot deze zomer!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"align":"center","className":"jvw-fc-week"} -->
+<p class="has-text-align-center jvw-fc-week">[jvw_week]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons">
+<!-- wp:button {"backgroundColor":"accent-6","textColor":"contrast"} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-contrast-color has-accent-6-background-color has-text-color has-background wp-element-button" href="/inschrijven/#formulier-kinderen">Schrijf je kinderen in</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/inschrijven/#formulier-vrijwilligers">Word vrijwilliger</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+
+<!-- wp:paragraph {"align":"center","className":"jvw-fc-regel"} -->
+<p class="has-text-align-center jvw-fc-regel"><a href="mailto:info@jeugdvakantiewerkloonopzand.nl">info@jeugdvakantiewerkloonopzand.nl</a> · <a href="https://www.facebook.com/jeugdvakantiewerkloonopzand/">Facebook</a> · <a href="/privacyverklaring/">Privacy</a> · <a href="/wp-content/themes/jvw-loonopzand/assets/docs/regels-en-afspraken-kaartverkoop.pdf">Regels kaartverkoop</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"align":"center","className":"jvw-fc-credit"} -->
+<p class="has-text-align-center jvw-fc-credit">Stichting Jeugdvakantiewerk Loon op Zand · Immerseelstraat 15 · Website gemaakt door n.avontuur</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:columns {"align":"wide","className":"jvw-concept-notes","style":{"spacing":{"margin":{"top":"1.5rem"}}}} -->
+<div class="wp-block-columns alignwide jvw-concept-notes" style="margin-top:1.5rem">
+<!-- wp:column {"className":"jvw-concept-note"} -->
+<div class="wp-block-column jvw-concept-note">
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Bouwen</h4>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Datum en jaar komen uit de instellingen (shortcodes).</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Geen extra code.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"jvw-concept-note"} -->
+<div class="wp-block-column jvw-concept-note">
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Voordelen</h4>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Laatste duwtje om in te schrijven of te helpen.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Datum altijd actueel.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"jvw-concept-note"} -->
+<div class="wp-block-column jvw-concept-note">
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Nadelen</h4>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Hogere footer.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Overlapt met de gele inschrijfbalk: kies één van de twee.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","anchor":"footer-c","align":"full","className":"jvw-section jvw-panel jvw-panel--round jvw-concept","style":{"spacing":{"blockGap":"1.25rem","margin":{"top":"1.5rem"}}},"backgroundColor":"base","layout":{"type":"constrained"}} -->
+<section id="footer-c" class="wp-block-group alignfull jvw-section jvw-panel jvw-panel--round jvw-concept has-base-background-color has-background" style="margin-top:1.5rem">
+<!-- wp:paragraph {"className":"jvw-chip"} -->
+<p class="jvw-chip">Footer · concept C</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Compact</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Alles in één rustige strook: naam, contact, links en Facebook. Kort, vooral prettig op de telefoon.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"align":"wide","className":"jvw-fc jvw-fc--compact","backgroundColor":"accent-2","textColor":"base","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide jvw-fc jvw-fc--compact has-base-color has-accent-2-background-color has-text-color has-background">
+<!-- wp:group {"className":"jvw-fc-strook","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+<div class="wp-block-group jvw-fc-strook">
+<!-- wp:paragraph {"className":"jvw-fc-zacht"} -->
+<p class="jvw-fc-zacht"><strong>Jeugdvakantiewerk Loon op Zand</strong><br>Immerseelstraat 15, Loon op Zand</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><a href="mailto:info@jeugdvakantiewerkloonopzand.nl">info@jeugdvakantiewerkloonopzand.nl</a><br><a href="/privacyverklaring/">Privacy</a> · <a href="/wp-content/themes/jvw-loonopzand/assets/docs/regels-en-afspraken-kaartverkoop.pdf">Regels kaartverkoop</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:social-links {"iconColor":"accent-2","iconColorValue":"#612E76","iconBackgroundColor":"base","iconBackgroundColorValue":"#FFFFFF","openInNewTab":true,"className":"is-style-default"} -->
+<ul class="wp-block-social-links has-icon-color has-icon-background-color is-style-default">
+<!-- wp:social-link {"url":"https://www.facebook.com/jeugdvakantiewerkloonopzand/","service":"facebook","label":"Facebook"} /-->
+</ul>
+<!-- /wp:social-links -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"jvw-fc-credit"} -->
+<p class="jvw-fc-credit">Website gemaakt door n.avontuur</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:columns {"align":"wide","className":"jvw-concept-notes","style":{"spacing":{"margin":{"top":"1.5rem"}}}} -->
+<div class="wp-block-columns alignwide jvw-concept-notes" style="margin-top:1.5rem">
+<!-- wp:column {"className":"jvw-concept-note"} -->
+<div class="wp-block-column jvw-concept-note">
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Bouwen</h4>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Eén groep met drie stukjes naast elkaar.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Geen code.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"jvw-concept-note"} -->
+<div class="wp-block-column jvw-concept-note">
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Voordelen</h4>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Rustig en kort.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Snel te scannen.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"jvw-concept-note"} -->
+<div class="wp-block-column jvw-concept-note">
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Nadelen</h4>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Minder sfeer.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Geen "Tot deze zomer!".</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","anchor":"footer-d","align":"full","className":"jvw-section jvw-panel jvw-panel--round jvw-concept","style":{"spacing":{"blockGap":"1.25rem","margin":{"top":"1.5rem"}}},"backgroundColor":"base","layout":{"type":"constrained"}} -->
+<section id="footer-d" class="wp-block-group alignfull jvw-section jvw-panel jvw-panel--round jvw-concept has-base-background-color has-background" style="margin-top:1.5rem">
+<!-- wp:paragraph {"className":"jvw-chip"} -->
+<p class="jvw-chip">Footer · concept D</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Met route en snelle links</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Vier kolommen: adres met een knop "Plan je route", contact, snelle links naar de belangrijkste pagina's en een bedankje aan de sponsoren.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"align":"wide","className":"jvw-fc jvw-fc--route","backgroundColor":"accent-2","textColor":"base","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide jvw-fc jvw-fc--route has-base-color has-accent-2-background-color has-text-color has-background">
+<!-- wp:columns {"className":"jvw-fc-kolommen"} -->
+<div class="wp-block-columns jvw-fc-kolommen">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:paragraph {"className":"jvw-fc-titel"} -->
+<p class="jvw-fc-titel">Tot deze zomer!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"jvw-fc-zacht"} -->
+<p class="jvw-fc-zacht">Stichting Jeugdvakantiewerk Loon op Zand<br>Immerseelstraat 15, 5175 CH Loon op Zand</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button {"backgroundColor":"accent-6","textColor":"contrast"} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-contrast-color has-accent-6-background-color has-text-color has-background wp-element-button" href="https://www.google.com/maps/search/?api=1&amp;query=Immerseelstraat+15+Loon+op+Zand">Plan je route</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:heading {"level":3,"className":"jvw-fc-kop"} -->
+<h3 class="wp-block-heading jvw-fc-kop">Contact</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="mailto:info@jeugdvakantiewerkloonopzand.nl">info@jeugdvakantiewerkloonopzand.nl</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:social-links {"iconColor":"accent-2","iconColorValue":"#612E76","iconBackgroundColor":"base","iconBackgroundColorValue":"#FFFFFF","openInNewTab":true,"className":"is-style-default"} -->
+<ul class="wp-block-social-links has-icon-color has-icon-background-color is-style-default">
+<!-- wp:social-link {"url":"https://www.facebook.com/jeugdvakantiewerkloonopzand/","service":"facebook","label":"Facebook"} /-->
+</ul>
+<!-- /wp:social-links -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:heading {"level":3,"className":"jvw-fc-kop"} -->
+<h3 class="wp-block-heading jvw-fc-kop">Snel naar</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="/inschrijven/">Inschrijven</a><br><a href="/programmaboek/">Programmaboek</a><br><a href="/#vragen">Veelgestelde vragen</a><br><a href="/privacyverklaring/">Privacyverklaring</a><br><a href="/wp-content/themes/jvw-loonopzand/assets/docs/regels-en-afspraken-kaartverkoop.pdf">Regels kaartverkoop</a> (pdf)</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:heading {"level":3,"className":"jvw-fc-kop"} -->
+<h3 class="wp-block-heading jvw-fc-kop">Met dank aan</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"jvw-fc-zacht"} -->
+<p class="jvw-fc-zacht">Jeugdvakantiewerk kan niet zonder onze sponsoren.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><a href="/#sponsoren">Bekijk onze sponsoren →</a></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph {"className":"jvw-fc-credit"} -->
+<p class="jvw-fc-credit">Website gemaakt door n.avontuur</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:columns {"align":"wide","className":"jvw-concept-notes","style":{"spacing":{"margin":{"top":"1.5rem"}}}} -->
+<div class="wp-block-columns alignwide jvw-concept-notes" style="margin-top:1.5rem">
+<!-- wp:column {"className":"jvw-concept-note"} -->
+<div class="wp-block-column jvw-concept-note">
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Bouwen</h4>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Kolommen en een knop.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Route is een gewone link naar Google Maps: geen kaart op de site, dus geen cookies.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"jvw-concept-note"} -->
+<div class="wp-block-column jvw-concept-note">
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Voordelen</h4>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Handig voor ouders en de opbouwdag.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Sponsoren krijgen nog een plekje.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"jvw-concept-note"} -->
+<div class="wp-block-column jvw-concept-note">
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Nadelen</h4>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Snelle links bijhouden als pagina's veranderen.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Drukker.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 </div>

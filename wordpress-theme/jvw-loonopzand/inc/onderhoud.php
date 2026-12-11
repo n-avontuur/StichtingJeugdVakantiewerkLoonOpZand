@@ -41,6 +41,12 @@ function jvw_vaste_paginas() {
  */
 function jvw_wijzigingen() {
 	return array(
+		'1.4.2' => array(
+			'tekst' => array(
+				'Pagina /concept_onderdelen/: vier ontwerpen voor de footer erbij (golvende rand, grote afsluiter, compact, met route en snelle links).',
+			),
+			'reset' => array(),
+		),
 		'1.4.1' => array(
 			'tekst' => array(
 				'Nieuwe pagina /concept_onderdelen/ met per onderdeel (Vragen, Bestuur, Vrijwilligers, Volg ons) twee ontwerpen, om aan het bestuur te laten zien. Wordt vanzelf aangemaakt, staat niet in het menu en wordt niet door Google gevonden.',
