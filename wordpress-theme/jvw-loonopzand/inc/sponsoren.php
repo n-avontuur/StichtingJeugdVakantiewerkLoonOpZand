@@ -53,7 +53,7 @@ JS
  * opnemen door zoekmachines. Hij staat ook niet in het menu.
  */
 add_filter( 'wp_robots', function ( $robots ) {
-	if ( is_page( 'concept_sponsors' ) ) {
+	if ( is_page( array( 'concept_sponsors', 'concept_onderdelen' ) ) ) {
 		$robots['noindex']  = true;
 		$robots['nofollow'] = true;
 	}

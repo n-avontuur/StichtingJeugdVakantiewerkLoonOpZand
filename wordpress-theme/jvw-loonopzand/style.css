@@ -477,6 +477,135 @@ body.admin-bar .jvw-header { top: 32px; }
 	.jvw-sponsors--muur .wp-block-image img { filter: none; opacity: 1; }
 }
 
+/* ==========================================================================
+   Pagina concept_onderdelen: ideeën voor Vragen, Bestuur, Vrijwilligers, Volg ons
+   ========================================================================== */
+
+.jvw-midden .wp-block-buttons,
+.jvw-vrijw-blok .wp-block-buttons { justify-content: center; }
+
+/* Vragen A: groepjes */
+.jvw-vragen-grid { gap: 1.5rem 2rem; align-items: start; }
+.jvw-vragen-groep { display: flex; flex-direction: column; gap: 0.6rem; }
+.jvw-vragen-cat { color: var(--wp--preset--color--accent-1); margin: 0 0 0.2rem; }
+
+/* Vragen B: contactkaart naast de vragen */
+.jvw-vragen-split .wp-block-column:last-child { display: flex; flex-direction: column; gap: 0.6rem; }
+.jvw-vragen-contact {
+	color: #fff;
+	border-radius: 28px;
+	padding: clamp(1.4rem, 3vw, 2rem);
+}
+.jvw-vragen-contact h3 { color: #fff; margin-top: 0; }
+@media (min-width: 782px) {
+	.jvw-vragen-split .wp-block-column:first-child { flex-basis: 34% !important; flex-grow: 0; }
+	.jvw-vragen-contact { position: sticky; top: 120px; }
+}
+
+/* Bestuur A: kaarten met een persoonlijke zin */
+.jvw-bestuur-kaarten { gap: 1.25rem; }
+.jvw-bestuur-kaart {
+	border-radius: 24px;
+	padding: 1.4rem 1.2rem;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.4rem;
+}
+.jvw-bestuur-foto { margin: 0 0 0.4rem; }
+.jvw-bestuur-foto img {
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 5px solid #fff;
+	box-shadow: 0 4px 12px rgba(97, 46, 118, 0.18);
+}
+.jvw-bestuur-naam { font-weight: 700; margin: 0; }
+.jvw-bestuur-kaart .jvw-chip { margin: 0; }
+.jvw-bestuur-zin { font-size: 0.92rem; color: var(--wp--preset--color--accent-4); margin: 0.3rem 0 0; }
+
+/* Bestuur B: polaroids */
+.jvw-polaroids { gap: 1.6rem 1.2rem; }
+.jvw-polaroid {
+	background: #fff;
+	padding: 10px 10px 14px;
+	box-shadow: 0 8px 18px rgba(35, 26, 41, 0.18);
+	transition: transform 0.2s;
+}
+.jvw-polaroid .wp-block-image { margin: 0 0 0.5rem; }
+.jvw-polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.jvw-polaroid p { margin: 0; font-size: 0.92rem; line-height: 1.35; }
+.jvw-polaroid:nth-child(3n+1) { transform: rotate(-2.5deg); }
+.jvw-polaroid:nth-child(3n+2) { transform: rotate(1.5deg); }
+.jvw-polaroid:nth-child(3n) { transform: rotate(-1deg); }
+.jvw-polaroid:hover { transform: rotate(0) scale(1.04); }
+
+/* Bestuur: zes mensen netjes in 3 x 2 */
+@media (min-width: 782px) {
+	.jvw-bestuur-kaarten.is-layout-grid,
+	.jvw-polaroids.is-layout-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.jvw-polaroids.is-layout-grid { max-width: 760px; margin-inline: auto; }
+}
+
+/* Vrijwilligers A: twee keuzes en een quote */
+.jvw-vrijw-blok {
+	color: #fff;
+	border-radius: 32px;
+	padding: clamp(1.6rem, 4vw, 3rem);
+	display: flex;
+	flex-direction: column;
+	gap: 1.4rem;
+}
+.jvw-vrijw-blok h2 { color: #fff; margin: 0; }
+.jvw-keuzes { gap: 1rem; }
+.jvw-keuze-kaart {
+	color: var(--wp--preset--color--contrast);
+	border-radius: 22px;
+	padding: 1.3rem 1.4rem;
+}
+.jvw-keuze-kaart h3 { margin: 0.5rem 0 0.3rem; color: var(--wp--preset--color--accent-2); }
+.jvw-keuze-kaart p { margin: 0; }
+.jvw-quote { font-size: 1.2rem; font-style: italic; color: var(--wp--preset--color--accent-5); margin: 0; }
+
+/* Vrijwilligers B: grote foto met kerncijfer */
+.jvw-vrijw-banner {
+	background:
+		linear-gradient(rgba(97, 46, 118, 0.78), rgba(97, 46, 118, 0.88)),
+		url("assets/images/vrijwilligers.jpg") center / cover no-repeat;
+	color: #fff;
+	border-radius: 32px;
+	padding: clamp(2.5rem, 7vw, 5rem) 1.5rem;
+	text-align: center;
+}
+.jvw-vrijw-banner h2 { color: #fff; margin: 0.6rem 0 1rem; }
+.jvw-groot-cijfer {
+	font-family: var(--wp--preset--font-family--oswald, Oswald, sans-serif);
+	font-size: clamp(4rem, 12vw, 7rem);
+	line-height: 1;
+	font-weight: 600;
+	color: var(--wp--preset--color--accent-6);
+	margin: 0;
+}
+.jvw-groot-label { font-size: 1.15rem; margin: 0.3rem 0 0; color: var(--wp--preset--color--accent-5); }
+
+/* Volg ons A: fotogalerij */
+.jvw-volg-galerij.wp-block-gallery img { border-radius: 18px; aspect-ratio: 1; object-fit: cover; }
+
+/* Volg ons B: compacte balk */
+.jvw-volg-balk {
+	border-radius: 24px;
+	padding: 1rem 1.5rem;
+	gap: 0.75rem 1.5rem;
+	align-items: center;
+}
+.jvw-volg-balk p { margin: 0; color: var(--wp--preset--color--contrast); }
+
+@media (prefers-reduced-motion: reduce) {
+	.jvw-polaroid { transition: none; }
+}
+
 /* 5. Selectie: uitklapblok met de rest */
 .jvw-concept-meer { margin-top: 1rem; }
 

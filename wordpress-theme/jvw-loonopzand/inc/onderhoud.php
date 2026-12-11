@@ -30,6 +30,7 @@ function jvw_vaste_paginas() {
 		'privacyverklaring'  => array( 'Privacyverklaring', 'jvw-loonopzand/pagina-privacy', '' ),
 		// Tijdelijk (branch sponsoren-lopende-band): de sponsorconcepten voor het bestuur. Niet in het menu, noindex.
 		'concept_sponsors'   => array( 'Concept sponsors', 'jvw-loonopzand/pagina-concept-sponsors', 'page-volle-breedte' ),
+		'concept_onderdelen' => array( 'Concept onderdelen', 'jvw-loonopzand/pagina-concept-onderdelen', 'page-volle-breedte' ),
 	);
 }
 
@@ -40,6 +41,12 @@ function jvw_vaste_paginas() {
  */
 function jvw_wijzigingen() {
 	return array(
+		'1.4.1' => array(
+			'tekst' => array(
+				'Nieuwe pagina /concept_onderdelen/ met per onderdeel (Vragen, Bestuur, Vrijwilligers, Volg ons) twee ontwerpen, om aan het bestuur te laten zien. Wordt vanzelf aangemaakt, staat niet in het menu en wordt niet door Google gevonden.',
+			),
+			'reset' => array(),
+		),
 		'1.4.0' => array(
 			'tekst' => array(
 				'Homepage: rechtsonder verschijnt een ronde knop "Terug naar boven" zodra je naar beneden scrolt.',
