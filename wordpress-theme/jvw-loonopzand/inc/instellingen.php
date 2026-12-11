@@ -196,6 +196,33 @@ add_shortcode( 'jvw_inschrijving_sluit', function () {
 	return esc_html( jvw_datum( jvw_inschrijving_sluit_datum() ) );
 } );
 
+// Balk bovenaan de footer (sinds 1.4.0): "Inschrijving kinderen open t/m …" met een knop,
+// of "Inschrijving opent op …". Na de sluiting staat er niets.
+add_shortcode( 'jvw_inschrijf_balk', function () {
+	$status = jvw_inschrijving_status();
+	if ( 'gesloten' === $status ) {
+		return '';
+	}
+	if ( 'nog_niet' === $status ) {
+		$tekst = sprintf(
+			/* translators: %s: datum */
+			__( 'De inschrijving voor kinderen opent op %s.', 'jvw-loonopzand' ),
+			jvw_datum( jvw_instelling_datum( 'jvw_inschrijving_open' ) )
+		);
+		return '<div class="jvw-inschrijf-balk alignwide"><p>' . esc_html( $tekst ) . '</p></div>';
+	}
+	$eind  = jvw_inschrijving_sluit_datum();
+	$tekst = $eind
+		? sprintf(
+			/* translators: %s: datum */
+			__( 'De inschrijving voor kinderen is open tot en met %s.', 'jvw-loonopzand' ),
+			jvw_datum( $eind )
+		)
+		: __( 'De inschrijving voor kinderen is open.', 'jvw-loonopzand' );
+	return '<div class="jvw-inschrijf-balk alignwide"><p>' . esc_html( $tekst ) . '</p>'
+		. '<a class="jvw-inschrijf-balk-knop" href="' . esc_url( home_url( '/inschrijven/#formulier-kinderen' ) ) . '">' . esc_html__( 'Schrijf je kinderen in', 'jvw-loonopzand' ) . ' &rarr;</a></div>';
+} );
+
 // De gele sticker in het openingsbeeld: "30 aug / t/m 3 sep" of "Datum / volgt snel".
 add_shortcode( 'jvw_sticker', function () {
 	$begin = jvw_instelling_datum( 'jvw_week_begin' );

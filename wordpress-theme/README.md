@@ -130,6 +130,15 @@ Vul ze één keer in bij **Instellingen → Jeugdvakantiewerk** (alleen voor Beh
 - Zonder datums staat er "volgt snel", en het jaar is het komende zomerseizoen.
 - **Inschrijving kinderen open en dicht (sinds 1.3.4):** het kinderformulier is open van *Inschrijving kinderen open vanaf* tot en met *Inschrijving kinderen open tot en met* (sinds 1.3.5; leeg = de *Laatste dag van de week*). Daarna staat er "De inschrijving voor … is gesloten" en weigert het thema ook inzendingen op de server. Form Scheduling in Fluent Forms werkt daarnaast nog steeds.
 
+## Terug naar boven en inschrijfbalk (1.4.0)
+
+- **Terug naar boven:** op de homepage verschijnt rechtsonder een ronde paarse knop met een pijl zodra je voorbij het eerste scherm scrolt. Alleen CSS, geen script. Hij staat in de template `front-page.html`; heb je die template ooit in de Site-editor aangepast, reset hem dan (Weergave → Editor → Templates → Voorpagina → ⋮ → Reset).
+- **Inschrijfbalk in de footer:** bovenaan de footer staat een gele balk, op elke pagina:
+  - vóór de openingsdatum: "De inschrijving voor kinderen opent op …";
+  - tijdens de inschrijving: "De inschrijving voor kinderen is open tot en met …" met de knop **Schrijf je kinderen in →** (opent de pop-up op de pagina Inschrijven);
+  - na de sluiting: geen balk.
+  De datums komen uit Instellingen → Jeugdvakantiewerk. De balk is de shortcode `[jvw_inschrijf_balk]`. Is de Footer ooit aangepast in de Site-editor, reset hem dan; de update-melding in het dashboard wijst je erop.
+
 ## Sponsoren als lopende band (1.3.7, aparte branch)
 
 Deze versie staat op de branch `sponsoren-lopende-band`, zodat de klant eerst kan kijken. Op `main` blijft het raster met tegels.
@@ -180,6 +189,8 @@ Let op: controleer na het aanzetten in een **privévenster** (niet ingelogd) of 
 ## Getest
 
 - **Versie 1.3.5:** getest in WordPress Playground: sluitingsdatum voorbij (gesloten), sluitingsdatum vandaag (nog open), sluitingsdatum leeg (open tot en met de laatste dag van de week), sluitingsdatum vóór openingsdatum (rode waarschuwing op het instellingenscherm).
+- **Versie 1.4.0:** getest in WordPress Playground (nieuwste WordPress, PHP 8.3): de inschrijfbalk toont "open tot en met …" met de knop; de knop Terug naar boven is onzichtbaar bovenaan, verschijnt na het scrollen, blijft zichtbaar tot onderaan en brengt je terug naar boven; geen horizontaal scrollen op 375 px.
+
 - **Versie 1.3.9 (branch `sponsoren-lopende-band`):** pagina /concept_sponsors/ met de vijf sponsorconcepten voor het bestuur. Getest in WordPress Playground (nieuwste WordPress, PHP 8.3): de pagina wordt bij activeren vanzelf aangemaakt, heeft `noindex, nofollow`, alle vijf concepten tonen de logo's, de band loopt in twee rijen, geen horizontaal scrollen; 298 blokken in de editor, **0 ongeldig** (Home ook 0).
 - **Versie 1.3.8 (branch `sponsoren-lopende-band`):** de knop "Wil je sponsor worden?" opent een pop-up met het sponsorformulier. Openen en sluiten van de pop-up getest op een testpagina; het formulier zelf nog niet in WordPress met Fluent Forms.
 - **Versie 1.3.7 (branch `sponsoren-lopende-band`, nog niet goedgekeurd door de klant):** sponsoren als lopende band in twee rijen, met de knop "Wil je sponsor worden?" eronder. Zie "Sponsoren als lopende band" hierboven voor wat getest is.

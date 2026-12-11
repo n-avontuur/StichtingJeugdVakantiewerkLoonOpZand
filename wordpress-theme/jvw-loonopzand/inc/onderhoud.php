@@ -40,6 +40,13 @@ function jvw_vaste_paginas() {
  */
 function jvw_wijzigingen() {
 	return array(
+		'1.4.0' => array(
+			'tekst' => array(
+				'Homepage: rechtsonder verschijnt een ronde knop "Terug naar boven" zodra je naar beneden scrolt.',
+				'Footer: bovenaan staat een gele balk "De inschrijving voor kinderen is open tot en met …" met een knop, of "opent op …". De datums komen uit Instellingen → Jeugdvakantiewerk. Na de sluiting verdwijnt de balk.',
+			),
+			'reset' => array( 'footer' ),
+		),
 		'1.3.9' => array(
 			'tekst' => array(
 				'Nieuwe pagina /concept_sponsors/ met vijf ontwerpen voor de sectie Sponsoren, om aan het bestuur te laten zien. De pagina wordt vanzelf aangemaakt, staat niet in het menu en wordt niet door Google gevonden. Verwijder hem als er een keuze is gemaakt.',
