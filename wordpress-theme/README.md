@@ -130,6 +130,15 @@ Vul ze één keer in bij **Instellingen → Jeugdvakantiewerk** (alleen voor Beh
 - Zonder datums staat er "volgt snel", en het jaar is het komende zomerseizoen.
 - **Inschrijving kinderen open en dicht (sinds 1.3.4):** het kinderformulier is open van *Inschrijving kinderen open vanaf* tot en met *Inschrijving kinderen open tot en met* (sinds 1.3.5; leeg = de *Laatste dag van de week*). Daarna staat er "De inschrijving voor … is gesloten" en weigert het thema ook inzendingen op de server. Form Scheduling in Fluent Forms werkt daarnaast nog steeds.
 
+## Terug naar boven en inschrijfbalk (1.4.0)
+
+- **Terug naar boven:** op de homepage verschijnt rechtsonder een ronde paarse knop met een pijl zodra je voorbij het eerste scherm scrolt. Alleen CSS, geen script. Hij staat in de template `front-page.html`; heb je die template ooit in de Site-editor aangepast, reset hem dan (Weergave → Editor → Templates → Voorpagina → ⋮ → Reset).
+- **Inschrijfbalk in de footer:** bovenaan de footer staat een gele balk, op elke pagina:
+  - vóór de openingsdatum: "De inschrijving voor kinderen opent op …";
+  - tijdens de inschrijving: "De inschrijving voor kinderen is open tot en met …" met de knop **Schrijf je kinderen in →** (opent de pop-up op de pagina Inschrijven);
+  - na de sluiting: geen balk.
+  De datums komen uit Instellingen → Jeugdvakantiewerk. De balk is de shortcode `[jvw_inschrijf_balk]`. Is de Footer ooit aangepast in de Site-editor, reset hem dan; de update-melding in het dashboard wijst je erop.
+
 ## Maker van de website (1.3.1)
 
 - In het thema staat `Author: n.avontuur` (te zien onder Weergave → Thema's → Themadetails).
@@ -166,6 +175,7 @@ Let op: controleer na het aanzetten in een **privévenster** (niet ingelogd) of 
 ## Getest
 
 - **Versie 1.3.5:** getest in WordPress Playground: sluitingsdatum voorbij (gesloten), sluitingsdatum vandaag (nog open), sluitingsdatum leeg (open tot en met de laatste dag van de week), sluitingsdatum vóór openingsdatum (rode waarschuwing op het instellingenscherm).
+- **Versie 1.4.0:** getest in WordPress Playground (nieuwste WordPress, PHP 8.3): de inschrijfbalk toont "open tot en met …" met de knop; de knop Terug naar boven is onzichtbaar bovenaan, verschijnt na het scrollen, blijft zichtbaar tot onderaan en brengt je terug naar boven; geen horizontaal scrollen op 375 px.
 - **Versie 1.3.6:** getest in WordPress Playground: pop-up kinderen en vrijwilligers sluiten met kruisje, Esc en klik ernaast, en direct geopend via `/inschrijven/#formulier-kinderen`; de pagina blijft op dezelfde hoogte en het adres verliest de `#`.
 - **Versie 1.3.4:** getest in WordPress Playground met de gratis Fluent Forms: kinderformulier vóór de openingsdatum (melding "opent op …"), open (formulier), na de laatste dag (melding "gesloten"), zonder datums (open); de status klopt bovenaan Instellingen → Jeugdvakantiewerk. Een volledig ingevuld formulier dat na de sluiting nog wordt verstuurd, krijgt "De inschrijving is gesloten." en wordt niet opgeslagen. Het vrijwilligersformulier blijft altijd open.
 - **Versie 1.3.3:** getest in WordPress Playground (nieuwste WordPress, Twenty Twenty-Five, PHP 8.3, gratis Fluent Forms met de geïmporteerde formulieren). Pop-ups openen via de knoppen en via een link met `#formulier-kinderen`; scrollen binnen de pop-up, sluitknop blijft zichtbaar, sluiten met Esc, bij een fout springt de pop-up naar het eerste foute veld, datumkiezer werkt, mobiel 375 px zonder horizontaal scrollen. Alle 14 JVW-patronen en de pagina: **0 ongeldige blokken**. Niet getest: betalen (Fluent Forms Pro + Mollie), en op de echte server.
