@@ -41,6 +41,12 @@ function jvw_vaste_paginas() {
  */
 function jvw_wijzigingen() {
 	return array(
+		'1.4.3' => array(
+			'tekst' => array(
+				'Pagina /concept_onderdelen/: drie opvallendere footer-ontwerpen erbij (fotostrook, ansichtkaart, kleurtegels).',
+			),
+			'reset' => array(),
+		),
 		'1.4.2' => array(
 			'tekst' => array(
 				'Pagina /concept_onderdelen/: vier ontwerpen voor de footer erbij (golvende rand, grote afsluiter, compact, met route en snelle links).',

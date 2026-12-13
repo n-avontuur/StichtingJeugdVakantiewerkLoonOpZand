@@ -2,7 +2,7 @@
 Theme Name:   JVW Loon op Zand
 Description:  Child theme van Twenty Twenty-Five voor Stichting Jeugdvakantiewerk Loon op Zand. Ontwerp "Zomerfeest": paarse huisstijl met zonnegeel, ronde vormen, Oswald + Open Sans (lokaal gehost), vergrendelde homepage-secties die redacteuren wel kunnen bewerken maar niet kapot kunnen schuiven.
 Template:     twentytwentyfive
-Version:      1.4.2
+Version:      1.4.3
 Author:       n.avontuur
 Requires at least: 6.7
 Requires PHP: 7.4
@@ -677,8 +677,88 @@ body.admin-bar .jvw-header { top: 32px; }
 .jvw-fc--route .wp-block-buttons { margin-top: 0.8rem; }
 
 .jvw-fc-kolommen { gap: 1.5rem 2rem; }
+
+/* E: fotostrook over de bovenrand (1.4.3) */
+.jvw-fc--fotos { margin-top: 90px; }
+.jvw-fc .jvw-fc-fotos { gap: 1rem; margin: -130px 0 2rem !important; }
+.jvw-fc-fotos .wp-block-image { margin: 0; background: #fff; padding: 8px 8px 22px; box-shadow: 0 10px 22px rgba(35, 26, 41, 0.25); }
+.jvw-fc-fotos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.jvw-fc-fotos .wp-block-image:nth-child(1) { transform: rotate(-4deg); }
+.jvw-fc-fotos .wp-block-image:nth-child(2) { transform: rotate(2.5deg) translateY(12px); }
+.jvw-fc-fotos .wp-block-image:nth-child(3) { transform: rotate(-1.5deg); }
+.jvw-fc-fotos .wp-block-image:nth-child(4) { transform: rotate(3.5deg) translateY(8px); }
+.jvw-fc-groot--links { text-align: left; font-size: clamp(2.4rem, 6vw, 3.6rem); margin-top: 0 !important; }
+@media (max-width: 781px) {
+	.jvw-fc .jvw-fc-fotos.is-layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -110px !important; }
+}
+
+/* F: ansichtkaart */
+.jvw-fc-kaart {
+	background: #fffaf0;
+	color: var(--wp--preset--color--contrast);
+	border-radius: 10px;
+	padding: clamp(1.4rem, 4vw, 2.6rem);
+	box-shadow: 0 14px 30px rgba(35, 26, 41, 0.35);
+	transform: rotate(-1deg);
+	margin-bottom: 1.6rem;
+	gap: 2rem;
+}
+.jvw-fc .jvw-fc-kaart a { color: var(--wp--preset--color--accent-2); }
+.jvw-fc-kaart-kop { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; font-weight: 700; color: var(--wp--preset--color--accent-1); }
+.jvw-fc-kaart-titel { color: var(--wp--preset--color--accent-2); }
+.jvw-fc-kaart-tekst { font-style: italic; font-size: 1.1rem; }
 @media (min-width: 782px) {
-	.jvw-fc--golf .jvw-fc-kolommen > .wp-block-column:first-child { flex: 0 0 40%; }
+	.jvw-fc-kaart > .wp-block-column:last-child { border-left: 2px dashed rgba(97, 46, 118, 0.3); padding-left: 2rem; }
+}
+.jvw-fc-zegel {
+	float: right;
+	width: 104px;
+	height: 120px;
+	margin: 0 0 1rem 1rem !important;
+	padding-top: 26px;
+	box-sizing: border-box;
+	background: var(--wp--preset--color--accent-6);
+	text-align: center;
+	font-weight: 700;
+	font-size: 0.8rem;
+	line-height: 1.2;
+	transform: rotate(4deg);
+	outline: 2px dashed var(--wp--preset--color--accent-2);
+	outline-offset: -7px;
+	box-shadow: 0 4px 10px rgba(35, 26, 41, 0.2);
+}
+.jvw-fc-zegel strong { display: block; font-family: var(--wp--preset--font-family--oswald); font-size: 1.5rem; line-height: 1; margin-bottom: 0.2rem; }
+.jvw-fc-adresregel {
+	border-bottom: 1px solid rgba(97, 46, 118, 0.25);
+	padding: 0.45rem 0 0.2rem;
+	margin: 0 !important;
+	font-size: 0.95rem;
+}
+
+/* G: kleurtegels over de bovenrand */
+.jvw-fc--tegels { margin-top: 80px; }
+.jvw-fc .jvw-fc-tegels { gap: 1rem; margin: -110px 0 2.2rem !important; }
+.jvw-fc-tegel {
+	border-radius: 22px;
+	padding: 1.3rem 1.4rem;
+	box-shadow: 0 10px 22px rgba(35, 26, 41, 0.22);
+	color: var(--wp--preset--color--contrast);
+	transition: transform 0.2s;
+}
+.jvw-fc-tegel:hover { transform: translateY(-4px); }
+.jvw-fc-tegel h3 { margin: 0 0 0.3rem; color: inherit; }
+.jvw-fc-tegel p { margin: 0 0 0.5rem; }
+.jvw-fc .jvw-fc-tegel a { color: inherit; font-weight: 700; }
+.jvw-fc-tegel--geel { background: var(--wp--preset--color--accent-6); }
+.jvw-fc-tegel--lila { background: var(--wp--preset--color--accent-5); }
+.jvw-fc-tegel--lila h3 { color: var(--wp--preset--color--accent-2); }
+.jvw-fc-tegel--wit { background: #fff; }
+.jvw-fc-tegel--wit h3 { color: var(--wp--preset--color--accent-2); }
+@media (prefers-reduced-motion: reduce) { .jvw-fc-tegel { transition: none; } }
+@media (min-width: 782px) {
+	.jvw-fc--golf .jvw-fc-kolommen > .wp-block-column:first-child,
+	.jvw-fc--fotos .jvw-fc-kolommen > .wp-block-column:first-child,
+	.jvw-fc--tegels .jvw-fc-kolommen > .wp-block-column:first-child { flex: 0 0 40%; }
 	.jvw-fc--route .jvw-fc-kolommen > .wp-block-column:first-child { flex: 0 0 30%; }
 	.jvw-fc--route .jvw-fc-kolommen a[href^="mailto"] { font-size: 0.85rem; }
 }
